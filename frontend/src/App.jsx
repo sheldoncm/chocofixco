@@ -29,7 +29,6 @@ import FlashMessage from './components/FlashMessage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 
-// FF04 / LO5: SPA routing with static and dynamic URL parameters.
 // All customer and management pages now use React.
 
 export default function App() {

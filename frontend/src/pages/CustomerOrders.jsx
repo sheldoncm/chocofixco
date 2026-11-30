@@ -3,7 +3,6 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError } from '../utils/orders'
 
-// LEARNING NOTE: REST API, useEffect AND LIST RENDERING
 // Retrieve the authenticated customer's orders on mount.
 // Store the returned array in React state.
 // map() renders each order using its unique database ID.

@@ -8,10 +8,6 @@ import { productsAtom } from '../state/products'
 import { userAtom } from '../state/auth'
 import { money, apiError, earliestOrderDate } from '../utils/orders'
 
-// FF01: Reactive state and conditional rendering.
-// FF02: Controlled forms, radio buttons and POST requests.
-// FF03: Shared state across checkout and confirmation.
-// FF04: Navigate after a successful API request.
 
 export default function Checkout({ params }) {
   const id = params.id
@@ -61,7 +57,6 @@ export default function Checkout({ params }) {
     return () => controller.abort()
   }, [id])
 
-  // LEARNING NOTE: SHARED STATE AND DERIVED VALUES
   // Authenticated checkout uses the customer's account identity.
   // Customer order preferences use controlled form inputs.
 

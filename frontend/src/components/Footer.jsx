@@ -1,6 +1,5 @@
 import './Footer.css'
 
-// FF01: Reusable component and JSX expressions.
 // Curly braces evaluate JavaScript inside JSX.
 
 export default function Footer() {

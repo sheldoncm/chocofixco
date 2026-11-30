@@ -3,7 +3,6 @@ const { routeRequest } = require('../ai/router');
 
 const router = express.Router();
 
-// LEARNING NOTE: RESOURCE PROTECTION
 // Local models are computationally expensive.
 // Bound request frequency and simultaneous execution.
 

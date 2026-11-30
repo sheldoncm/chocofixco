@@ -1,5 +1,3 @@
-// FF01: JSX and reusable React components.
-// LO3: Component composition.
 // Original Module 8 design retained during migration.
 
 export default function Gallery() {

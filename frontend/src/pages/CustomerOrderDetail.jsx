@@ -4,7 +4,6 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError, earliestOrderDate } from '../utils/orders'
 
-// LEARNING NOTE: DYNAMIC ROUTES AND PROPS
 // Wouter passes the order ID through route parameters.
 // The backend independently verifies order ownership.
 

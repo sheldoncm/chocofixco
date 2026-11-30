@@ -14,7 +14,6 @@ function validDate(value) {
         day: '2-digit'
     }).format(today);
 
-    // LEARNING NOTE: BUSINESS RULE VALIDATION
     // Enforce two calendar days' notice in Singapore.
     // UTC arithmetic avoids dependence on server timezone.
     const earliest = new Date(singaporeToday + 'T00:00:00Z');

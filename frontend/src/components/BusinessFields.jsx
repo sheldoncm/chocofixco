@@ -1,4 +1,3 @@
-// LEARNING NOTE: Reusable controlled component using props.
 export default function BusinessFields({ values, onChange }) {
   return (
     <div className="cf-business-fields">

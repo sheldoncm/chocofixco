@@ -4,7 +4,6 @@ import axios from 'axios'
 import BusinessFields from '../components/BusinessFields'
 import { adminAtom } from '../state/auth'
 
-// LEARNING NOTE: Controlled forms, REST requests,
 // array state, filtering and conditional rendering.
 
 const emptyForm = {

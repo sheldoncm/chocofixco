@@ -7,7 +7,6 @@ import GoogleSignIn from './GoogleSignIn'
 import { userAtom, flashAtom } from '../state/auth'
 import { confirmationAtom } from '../state/orders'
 
-// LEARNING NOTE: Conditional rendering based on authentication method.
 
 export default function DeactivateAccount() {
   const [open, setOpen] = useState(false)

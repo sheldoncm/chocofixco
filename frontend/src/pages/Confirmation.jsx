@@ -4,8 +4,6 @@ import { confirmationAtom } from '../state/orders'
 import { userAtom } from '../state/auth'
 import { money, fulfilment } from '../utils/orders'
 
-// FF03: Read shared state from another component.
-// LO4: Checkout and confirmation share the submitted order.
 
 export default function Confirmation({ params }) {
   const order = useAtomValue(confirmationAtom)

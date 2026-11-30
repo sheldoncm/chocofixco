@@ -3,7 +3,6 @@ import { useSetAtom } from 'jotai'
 import axios from 'axios'
 import { userAtom, adminAtom } from '../state/auth'
 
-// LEARNING NOTE: useEffect retrieves REST API data on mount.
 // Separate atoms allow independent authentication sessions.
 
 export default function AuthSession() {

@@ -1,4 +1,3 @@
-// LEARNING NOTE: REST API AND AUTHENTICATION
 // POST creates accounts and authentication sessions.
 // GET retrieves the authenticated user's information.
 // PUT updates existing account information.
@@ -205,7 +204,6 @@ router.post('/register', async (req, res, next) => {
     }
 });
 
-// LEARNING NOTE: THIRD-PARTY AUTHENTICATION
 // Google verifies identity; our backend verifies the ID token.
 // The nonce binds the Google response to this browser.
 // Our application still controls roles and session creation.

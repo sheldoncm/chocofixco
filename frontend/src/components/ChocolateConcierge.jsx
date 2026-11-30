@@ -11,7 +11,6 @@ import {
 } from '../utils/conciergeOrders'
 import './ChocolateConcierge.css'
 
-// LEARNING NOTE: INTERACTIVE REACT COMPONENT
 // State controls visibility, dimensions and conversation history.
 // Refs support pointer interactions and automatic scrolling.
 
@@ -78,7 +77,6 @@ export default function ChocolateConcierge() {
   }, [user])
 
 
-  // LEARNING NOTE: React responds to shared Jotai state.
   // The acknowledgement uses the server-confirmed order,
   // not an AI-generated estimate.
   useEffect(() => {

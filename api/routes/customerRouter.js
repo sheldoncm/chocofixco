@@ -1,4 +1,3 @@
-// LEARNING NOTE: REST API AND DATA OWNERSHIP
 // The authenticated session determines customer identity.
 // SQL WHERE clauses restrict access to owned records.
 // The browser cannot select another customer's identity.

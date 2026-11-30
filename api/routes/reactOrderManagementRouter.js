@@ -193,20 +193,14 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-// ------------------------------------------------------------
 // UPDATE ORDER STATUS
-//
-// LEARNING NOTE: DATABASE TRANSACTIONS
-//
 // BEGIN TRANSACTION starts a protected group of SQL changes.
 // SELECT ... FOR UPDATE locks the order during modification.
 // COMMIT makes the changes permanent.
 // ROLLBACK reverses them if an error occurs.
-//
 // If an order becomes Cancelled, stock is restored.
 // The old status is checked under a lock, preventing the
 // same cancellation from restoring stock more than once.
-// ------------------------------------------------------------
 
 router.put('/:id', async (req, res, next) => {
     if (!validId(req.params.id)) {

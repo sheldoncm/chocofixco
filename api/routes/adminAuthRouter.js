@@ -1,4 +1,3 @@
-// LEARNING NOTE: ADMINISTRATOR AUTHENTICATION
 // Administrators are provisioned privately.
 // No public registration or Google SSO exists here.
 

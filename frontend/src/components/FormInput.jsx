@@ -1,6 +1,5 @@
 import { useState } from 'react'
 
-// LEARNING NOTE: REUSABLE COMPONENTS AND PROPS
 // The parent supplies labels, values and event handlers.
 // Controlled inputs receive their values from React state.
 // Local useState controls password visibility independently

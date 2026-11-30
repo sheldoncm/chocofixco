@@ -4,13 +4,6 @@ import { useAtom } from 'jotai'
 import { productsAtom } from '../state/products'
 import ProductCard from './ProductCard'
 
-// FF01: State, hooks and list rendering.
-// FF02: Read operation in CRUD.
-// FF04: REST API integration.
-//
-// LO2: Demonstrate useState and useEffect.
-// LO3: Pass product data to a reusable child component.
-//
 // useEffect retrieves external data after rendering.
 // An empty dependency array runs the effect on mounting.
 // The state setter triggers a new render when data arrives.

@@ -2,7 +2,6 @@ import { useAtom } from 'jotai'
 import { useEffect } from 'react'
 import { flashAtom } from '../state/auth'
 
-// LEARNING NOTE: Shared notification component.
 // useEffect controls automatic dismissal and timer cleanup.
 
 export default function FlashMessage() {

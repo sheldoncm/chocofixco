@@ -1,6 +1,5 @@
 import { atomWithStorage, createJSONStorage } from 'jotai/utils'
 
-// LEARNING NOTE: Shared state with session persistence.
 // Only non-sensitive product preferences are stored.
 export const orderDraftAtom = atomWithStorage(
   'chocofixco-order-draft',

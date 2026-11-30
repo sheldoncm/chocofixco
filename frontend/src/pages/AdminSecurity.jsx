@@ -5,7 +5,6 @@ import axios from 'axios'
 import FormInput from '../components/FormInput'
 import { adminAtom, flashAtom } from '../state/auth'
 
-// LEARNING NOTE: Controlled form state and event handling.
 
 export default function AdminSecurity() {
   const admin = useAtomValue(adminAtom)

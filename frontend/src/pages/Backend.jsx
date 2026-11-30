@@ -1,6 +1,5 @@
 import { Link } from 'wouter'
 
-// LEARNING NOTE: Reusable dashboard cards and props.
 // Management links are rendered from an array of objects.
 
 function ManagementCard(props) {

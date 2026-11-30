@@ -13,7 +13,6 @@ const emptyAddress = {
   is_default: false
 }
 
-// LEARNING NOTE: CRUD with array state, controlled inputs,
 // useEffect, reusable components and REST endpoints.
 
 export default function SavedAddresses() {

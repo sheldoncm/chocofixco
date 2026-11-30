@@ -1,8 +1,5 @@
 import { Link } from 'wouter'
 
-// FF01: Props, JSX expressions and conditional rendering.
-// LO3: Demonstrate a component accepting props.
-//
 // Props pass information from a parent component to a child.
 // Props are read-only and should not be directly modified.
 

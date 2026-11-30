@@ -1,4 +1,3 @@
-// LEARNING NOTE: CONTROLLED ADMIN CREATION
 // Administrators cannot register through the public website.
 // Passwords are hashed before being stored in MariaDB.
 

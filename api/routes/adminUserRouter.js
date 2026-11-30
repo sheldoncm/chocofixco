@@ -5,7 +5,6 @@ const { businessDetails } = require('../customerProfile');
 
 const router = express.Router();
 
-// LEARNING NOTE: REST APIs and parameterised SQL.
 // Return account information without exposing credentials.
 
 router.use((req, res, next) => {

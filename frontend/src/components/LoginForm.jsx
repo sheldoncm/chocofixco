@@ -7,7 +7,6 @@ import FormInput from './FormInput'
 import GoogleSignIn from './GoogleSignIn'
 import { userAtom, adminAtom, flashAtom } from '../state/auth'
 
-// LEARNING NOTE: REUSABLE FORM COMPONENT
 // The same login form serves customers and administrators.
 // The admin prop determines the portal and destination.
 

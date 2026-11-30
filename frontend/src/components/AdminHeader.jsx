@@ -5,7 +5,6 @@ import { useAtom, useSetAtom } from 'jotai'
 import axios from 'axios'
 import { adminAtom, flashAtom } from '../state/auth'
 
-// LEARNING NOTE: useState and event handlers control
 // the responsive navigation menu and conditional rendering.
 
 export default function AdminHeader() {

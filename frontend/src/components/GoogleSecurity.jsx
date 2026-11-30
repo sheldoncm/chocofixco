@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from 'react'
 import axios from 'axios'
 import { loadGoogle } from '../utils/googleAuth'
 
-// LEARNING NOTE: Props, external services and effect cleanup.
 // The server verifies identity before updating login methods.
 
 export default function GoogleSecurity({

@@ -64,10 +64,8 @@ router.post('/:id', async (req, res, next) => {
     const quantity = Number(req.body.quantity);
     const collectionDate = String(req.body.collection_date || '');
 
-    // LEARNING NOTE:
     // Never trust the browser's displayed price or delivery fee.
     // The server validates the selected fulfilment method.
-    // LEARNING NOTE: SERVER-SIDE VALIDATION
     // Never silently assume Self Collection when a customer
     // has not submitted a valid fulfilment method.
     // Both Collection and Delivery must be explicitly selected.

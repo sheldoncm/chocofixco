@@ -1,20 +1,12 @@
-// ============================================================
 // CHOCOFIXCO - REACT PRODUCT REST API
-//
-// FF02: CRUD operations
-// FF04: Single Page Applications and REST API integration
-//
-// LEARNING NOTES:
 // Express handles HTTP requests.
 // MariaDB stores persistent application data.
 // REST endpoints return JSON instead of rendered EJS pages.
 // React retrieves this JSON using Axios.
-//
 // GET    = Read
 // POST   = Create
 // PUT    = Update
 // DELETE = Delete
-// ============================================================
 
 const express = require('express');
 const db = require('../db');

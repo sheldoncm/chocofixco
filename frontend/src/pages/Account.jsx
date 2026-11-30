@@ -7,7 +7,6 @@ import BusinessFields from '../components/BusinessFields'
 import DeactivateAccount from '../components/DeactivateAccount'
 import { userAtom } from '../state/auth'
 
-// LEARNING NOTE: READ AND UPDATE OPERATIONS
 // GET retrieves account details from the REST API.
 // PUT updates existing records.
 // useEffect retrieves data when the component mounts.

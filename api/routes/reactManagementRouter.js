@@ -1,5 +1,3 @@
-// FF02: Create, Read, Update and Delete.
-// FF04: RESTful API for the React SPA.
 // Existing Module 8 validation and SQL rules retained.
 
 
@@ -380,7 +378,6 @@ router.delete('/:id', async (req, res, next) => {
 });
 
 
-// FF04: REST API error handling.
 router.use((error, req, res, next) => {
     console.error(error.message);
     res.status(500).json({

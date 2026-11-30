@@ -5,10 +5,6 @@ import axios from 'axios'
 import { productsAtom } from '../state/products'
 import ProductForm from '../components/ProductForm'
 
-// FF02: CRUD and immutable array operations.
-// FF03: Shared application state using Jotai.
-// FF04: REST API requests using Axios.
-// LO4: Create, update and delete elements from an array in state.
 
 const endpoint = '/api/manage/products'
 

@@ -3,8 +3,6 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError } from '../utils/orders'
 
-// FF01: Reusable components and props.
-// FF02: Controlled select inputs and PUT update.
 // Database transactions remain the responsibility of Express.
 
 function InfoRows({ rows }) {

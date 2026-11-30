@@ -8,7 +8,6 @@ import BusinessFields from '../components/BusinessFields'
 import GoogleSignIn from '../components/GoogleSignIn'
 import { userAtom, flashAtom } from '../state/auth'
 
-// LEARNING NOTE: CONTROLLED FORMS AND OBJECT STATE
 // Multiple input values are stored in one state object.
 // The spread operator preserves existing fields when
 // one input changes.

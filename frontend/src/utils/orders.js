@@ -24,7 +24,6 @@ export function singaporeToday() {
 }
 
 
-// LEARNING NOTE: DATE VALIDATION
 // Calculate calendar days in Singapore, independent of the
 // browser's local timezone. The API validates this separately.
 export function earliestOrderDate() {

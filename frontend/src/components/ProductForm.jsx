@@ -1,8 +1,5 @@
 import { useState } from 'react'
 
-// FF02: Controlled form inputs and form submission.
-// LO2: Process text, number, textarea, checkbox and file inputs.
-// LO3: Receive data and callback functions through props.
 
 export default function ProductForm({ product, onSave, onCancel, busy }) {
   const [form, setForm] = useState({

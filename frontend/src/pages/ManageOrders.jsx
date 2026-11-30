@@ -3,8 +3,6 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError } from '../utils/orders'
 
-// FF02: Controlled search and select inputs.
-// FF04: Query parameters and REST API retrieval.
 
 export default function ManageOrders() {
   const [data, setData] = useState(null)

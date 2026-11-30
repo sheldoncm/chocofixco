@@ -6,16 +6,12 @@ import axios from 'axios'
 import { userAtom, flashAtom } from '../state/auth'
 import { confirmationAtom } from '../state/orders'
 
-// FF01: React state and event handling.
-// LO2: Demonstrate useState and event handlers.
-//
 // Unlike direct DOM manipulation, changing state causes
 // React to re-render the relevant interface automatically.
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
-  // LEARNING NOTE: SHARED STATE AND CONDITIONAL RENDERING
   // The navigation changes according to the user's role.
   const [user, setUser] = useAtom(userAtom)
   const setFlash = useSetAtom(flashAtom)

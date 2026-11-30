@@ -2,10 +2,8 @@ import { useAtomValue } from 'jotai'
 import { Redirect, useLocation } from 'wouter'
 import { userAtom, adminAtom } from '../state/auth'
 
-// LEARNING NOTE: CONDITIONAL RENDERING AND PROPS
 // This reusable component controls which pages
 // authenticated customers and administrators can see.
-//
 // Backend middleware independently enforces security.
 
 export default function ProtectedRoute(props) {

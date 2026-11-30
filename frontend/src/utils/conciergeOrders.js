@@ -5,7 +5,27 @@ const base = '/api/customer/orders'
 
 export function isOrderInstruction(text) {
   return /\b(?:my orders?|recent orders?|order history|cancel|modify|edit|update|change order|place (?:an?|the|my) order|order them|order it|purchase|buy|proceed|go ahead)\b/i.test(text)
-    || /\border\s*#?\d+\b/i.test(text)
+    || Boolean(orderReference(text))
+}
+
+function orderReference(text) {
+  const match = text.match(
+    /(?:\b(?:order|oder|ordr)\s*(?:number\s*)?#?\s*|#)(\d+)\b/i
+  )
+  return match ? Number(match[1]) : null
+}
+
+function quantityChange(text) {
+  const additional = text.match(
+    /\b(?:add|increase by)\s+(\d+)\b/i
+  )
+  if (additional) return { additional: Number(additional[1]) }
+
+  const absolute = text.match(
+    /\b(?:need|want|make it|change to|quantity(?: to)?|set to)\s+(?:to have\s+)?(\d+)\b/i
+  ) || text.match(/\b(\d+)\s+(?:units?|quantity|pieces?)\b/i)
+
+  return absolute ? { quantity: Number(absolute[1]) } : null
 }
 
 function validDate(value) {
@@ -137,14 +157,24 @@ export async function handleOrderInstruction({
     if (draft.action === 'update') {
       await axios.put(base + '/' + draft.order_id, draft)
 
+      const saved = (await axios.get(
+        base + '/' + draft.order_id
+      )).data
+
+      if (Number(saved.items?.[0]?.quantity) !== Number(draft.quantity)) {
+        return result(
+          'The requested quantity could not be verified. Please check My Orders.',
+          null,
+          { orderLink: draft.order_id }
+        )
+      }
+
       return result(
         `Your order #${draft.order_id} has been updated successfully.`,
         null,
         {
           orderLink: draft.order_id,
-          orders: [(await axios.get(
-            base + '/' + draft.order_id
-          )).data.order]
+          orders: [saved.order]
         }
       )
     }
@@ -174,7 +204,14 @@ export async function handleOrderInstruction({
     { timeout: 90000 }
   )
 
-  const action = draft?.action || intent.action
+  const explicitId = orderReference(text) ||
+    (quantityChange(text) ? context.order_id : null)
+  const change = quantityChange(text)
+
+  const action = draft?.action ||
+    (explicitId && change ? 'update' : intent.action)
+
+  if (explicitId) intent.order_id = explicitId
 
   if (action === 'chat') return null
 
@@ -264,6 +301,18 @@ export async function handleOrderInstruction({
       { ...next, ready: true },
       { confirm: true }
     )
+  }
+
+  if (action === 'update' && change) {
+    const quantity = change.additional !== undefined
+      ? Number(next.quantity) + change.additional
+      : change.quantity
+
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 10) {
+      return result('Please choose a quantity between 1 and 10.', next)
+    }
+
+    intent.quantity = quantity
   }
 
   next = mergeDetails(next, intent)

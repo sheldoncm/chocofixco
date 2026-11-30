@@ -259,7 +259,9 @@ export default function ChocolateConcierge() {
     ])
 
     try {
-      if (transaction.current || isOrderInstruction(text)) {
+      if (transaction.current || isOrderInstruction(text) ||
+          (context.current.order_id &&
+           /\b(quantity|add|increase|decrease|need|want|instead)\b/i.test(text))) {
         setTransactionBusy(true)
 
         const outcome = await handleOrderInstruction({
@@ -276,8 +278,14 @@ export default function ChocolateConcierge() {
         if (outcome) {
           transaction.current = outcome.draft
 
+          if (outcome.orderLink) {
+            context.current.order_id = outcome.orderLink
+          }
+
           if (outcome.order) {
-            context.current = {}
+            context.current = {
+              order_id: outcome.order.order_id
+            }
             assistedOrder.current = null
             setCompletedEstimates(previous => [
               ...previous,

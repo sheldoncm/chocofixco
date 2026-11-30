@@ -1,10 +1,10 @@
-/* =========================================================
-   CHOCOFIXCO - CUSTOMER WEBSITE CSS STUDY NOTES
 
-   HTML = structure
-   CSS  = presentation
-   JS   = interaction
-   ========================================================= */
+
+
+
+
+
+
 
 
 /* =========================================================
@@ -50,21 +50,21 @@ img {
 }
 
 
-/* =========================================================
-   ===== COLOUR + TYPOGRAPHY DESIGN SYSTEM =====
 
-   UI/UX STUDY NOTE:
-   A consistent colour palette creates visual hierarchy and
-   makes the interface easier to understand.
 
-   Cream       = page background
-   Chocolate   = headings / primary actions
-   Caramel     = labels / accents
-   Soft peach  = highlighted sections
 
-   Serif headings create a handcrafted/premium feeling.
-   Sans-serif body text remains simple and easy to read.
-   ========================================================= */
+
+
+
+
+
+
+
+
+
+
+
+
 
 h1,
 h2,
@@ -145,26 +145,26 @@ h3 {
    ========================================================= */
 
 
-/* =========================================================
-   ===== HERO CAROUSEL + FLOATING CTA STUDY NOTES =====
 
-   CAROUSEL:
-   Several images share one display area.
-   JavaScript changes the <img> src property.
 
-   FLOATING CTA:
-   CTA means Call To Action.
-   .hero-visual uses position: relative.
-   .hero-floating-cta uses position: absolute.
-   Therefore the CTA can sit OVER the hero image.
 
-   ORAL ANSWER:
-   "The carousel uses an array, an index, click events and
-   DOM manipulation. The floating CTA uses CSS positioning."
 
-   On mobile the controls remain large enough to tap and
-   the CTA stays visible over the responsive image.
-   ========================================================= */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 .hero {
     max-width: 1180px;
@@ -797,14 +797,14 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== SPACING / VISUAL HIERARCHY STUDY NOTES =====
-   Spacing separates groups of related content.
-   gap = space BETWEEN cards in the Flexbox layout.
-   margin-bottom = space OUTSIDE the order list, separating
-   customer orders from the lecturer's REST API demo.
-   padding = space INSIDE the cards and demo panel.
-   ========================================================= */
+
+
+
+
+
+
+
+
 #order-list {
     row-gap: 28px;
     column-gap: 22px;
@@ -913,12 +913,12 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== ORDER UPDATE FEEDBACK / UI UX STUDY NOTES =====
-   position: fixed keeps the notification on screen.
-   margin/padding create readable spacing.
-   .recently-updated visually identifies the changed order.
-   ========================================================= */
+
+
+
+
+
+
 .order-notification {
     position: fixed;
     top: 100px;
@@ -955,13 +955,13 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== ASSESSMENT FOOTER / CSS SPACING STUDY NOTES =====
-   text-align:right positions technical notes at the footer edge.
-   margin controls space OUTSIDE each line.
-   line-height controls readable space BETWEEN lines.
-   A media query aligns notes left on narrow mobile screens.
-   ========================================================= */
+
+
+
+
+
+
+
 /* Reserve room for the fixed Back to Top button on the right.
    CSS spacing alone prevents overlap; no extra JavaScript needed. */
 .footer-api-notes {
@@ -989,11 +989,11 @@ footer p {
 }
 
 
-/* ===== CANCEL ORDER MODAL / UX STUDY NOTES =====
-   Reuses .collection-dialog for consistent styling.
-   The destructive action has a separate muted red colour.
-   CSS hover/focus-visible are pseudo-classes for interaction.
-*/
+
+
+
+
+
 .cancel-dialog-confirm {
     background: #943c31;
     color: white;
@@ -1007,11 +1007,11 @@ footer p {
 }
 
 
-/* ===== FOOTER API LINK / HTML ANCHOR STUDY NOTES =====
-   An <a href> creates a clickable link.
-   target="_blank" opens JSONBin in a new tab.
-   :hover and :focus-visible give accessible interaction feedback.
-*/
+
+
+
+
+
 .footer-api-heading a {
     color: inherit;
     text-decoration: underline;
@@ -1023,12 +1023,12 @@ footer p {
 }
 
 
-/* ===== LIVE API STATUS / ASSESSMENT STUDY NOTES =====
-   JavaScript classList changes the status colour.
-   Green = last HTTP request succeeded.
-   Red = last HTTP request failed.
-   The status is event-driven, without extra polling.
-*/
+
+
+
+
+
+
 .footer-api-notes .api-status-ok {
     color: #b5e4be;
 }
@@ -1036,11 +1036,11 @@ footer p {
     color: #ffc0b8;
 }
 
-/* ============================================================
-   MODULE 8 - PRODUCT MANAGEMENT
-   Learning note: These styles extend the existing storefront.
-   They do not replace the original ChocoFixCo branding.
-   ============================================================ */
+
+
+
+
+
 
 .management-page {
     max-width: 1100px;
@@ -1120,11 +1120,11 @@ footer p {
     gap: 15px;
 }
 
-/* ============================================================
-   MODULE 8 - BACKEND DASHBOARD
-   Learning note:
-   CSS Grid creates a responsive two-column dashboard.
-   ============================================================ */
+
+
+
+
+
 
 .backend-dashboard {
     padding-top: 60px;
@@ -1170,11 +1170,11 @@ footer p {
     }
 }
 
-/* ============================================================
-   MODULE 8 - BACKEND DASHBOARD
-   Learning note:
-   CSS Grid creates a responsive two-column dashboard.
-   ============================================================ */
+
+
+
+
+
 
 .backend-dashboard {
     padding-top: 60px;
@@ -2266,16 +2266,16 @@ footer p {
     line-height: 1;
 }
 
-/* ============================================================
-   MODULE 8 - STEP 41: PREMIUM PRODUCT CALL TO ACTION
 
-   LEARNING NOTES:
-   - CSS controls how HTML elements look.
-   - We keep the existing EJS order link and Express route.
-   - This changes presentation only, not database behaviour.
-   - The more specific selectors override the previous
-     full-width button styling without changing Backend pages.
-   ============================================================ */
+
+
+
+
+
+
+
+
+
 
 .boutique-storefront .boutique-product-meta {
     display: flex;
@@ -2466,18 +2466,18 @@ footer p {
     }
 }
 
-/* ============================================================
-   MODULE 8 - STEP 43
-   CHOCOFIXCO STOREFRONT TYPOGRAPHY & ALIGNMENT
 
-   LEARNING NOTES:
-   - CSS controls spacing, typography and visual hierarchy.
-   - clamp() creates fluid font sizes across screen widths.
-   - Grid and Flexbox align elements without fixed positions.
-   - min-width: 0 allows grid children to shrink correctly.
-   - Media queries adapt layouts for smaller screens.
-   - These rules do not change Express, EJS or MariaDB.
-   ============================================================ */
+
+
+
+
+
+
+
+
+
+
+
 
 /* Consistent typography across the storefront */
 .boutique-storefront {
@@ -2654,16 +2654,16 @@ footer p {
     }
 }
 
-/* ============================================================
-   MODULE 8 - STEP 44: STOREFRONT SECTION SPACING
 
-   LEARNING NOTES:
-   - padding creates space inside a section.
-   - margin creates space outside an element.
-   - Excessive spacing can result from both being applied.
-   - These rules target only the customer storefront.
-   - Backend pages and database operations are unaffected.
-   ============================================================ */
+
+
+
+
+
+
+
+
+
 
 /* Remove unnecessary minimum heights and excessive margins. */
 .boutique-storefront .boutique-hero {
@@ -2984,12 +2984,12 @@ footer p {
 
 /* CHOCOFIXCO DELETE CONFIRMATION UI - STEP 51 */
 
-/*
- * LEARNING NOTE:
- * We use CSS classes to distinguish destructive actions.
- * Red communicates danger, while brown remains the
- * primary ChocoFixCo brand colour.
- */
+
+
+
+
+
+
 
 .chocofix-delete-page {
     max-width: 760px;
@@ -3837,12 +3837,12 @@ footer p {
 
 /* STEP 57: ORDER MANAGEMENT TABLE — CONSISTENT ALIGNMENT */
 
-/*
- * LEARNING NOTE:
- * table-layout: fixed distributes columns according to
- * defined widths rather than their content.
- * This keeps headings and values aligned.
- */
+
+
+
+
+
+
 
 .order-management-page .management-table {
     width: 100%;

@@ -20,11 +20,7 @@ function validId(value) {
 }
 
 /*
- * LEARNING NOTE: SERVER-SIDE VALIDATION
- *
- * Browser validation improves usability.
- * Server validation is still required because HTTP requests
- * can be submitted without using our HTML form.
+ * Enforce validation independently of the browser.
  */
 function validProduct(product) {
     const price = Number(product.price);
@@ -191,8 +187,6 @@ router.get('/', async (req, res, next) => {
             : '';
 
         /*
-         * LEARNING NOTE:
-         * Multiple filters are combined using AND.
          * ORDER BY is restricted to server-approved columns.
          */
         const sql =

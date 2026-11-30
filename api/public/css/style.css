@@ -2266,16 +2266,16 @@ footer p {
     line-height: 1;
 }
 
-/* ============================================================
-   MODULE 8 - STEP 41: PREMIUM PRODUCT CALL TO ACTION
 
-   LEARNING NOTES:
-   - CSS controls how HTML elements look.
-   - We keep the existing EJS order link and Express route.
-   - This changes presentation only, not database behaviour.
-   - The more specific selectors override the previous
-     full-width button styling without changing Backend pages.
-   ============================================================ */
+
+
+
+
+
+
+
+
+
 
 .boutique-storefront .boutique-product-meta {
     display: flex;

@@ -1,6 +1,4 @@
-// LEARNING NOTE: MODEL ADAPTER
-// A shared adapter isolates the AI provider from application logic.
-// Local Ollama requests do not require paid API credentials.
+// Shared adapter for the local Ollama provider.
 
 const BASE_URL = 'http://127.0.0.1:11434';
 

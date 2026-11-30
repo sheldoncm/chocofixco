@@ -1,12 +1,6 @@
 -- ============================================================
 -- CHOCOFIXCO - MODULE 8 HOME DELIVERY MIGRATION
 --
--- LEARNING NOTES:
--- ALTER TABLE modifies an existing database table.
--- DEFAULT supplies a value when one is not specified.
--- NULL allows an optional field.
--- DECIMAL stores monetary amounts accurately.
--- ============================================================
 
 ALTER TABLE Orders
     ADD COLUMN IF NOT EXISTS fulfilment_method

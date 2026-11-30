@@ -70,7 +70,7 @@ INSERT INTO assessment_plan VALUES
 (15,'assessment05@example.com',5,1,'Collection','Pending','Unpaid','2026-12-15');
 
 
--- LEARNING NOTE: Validate product availability before inserting orders.
+-- Validate product availability before inserting orders.
 IF EXISTS (
     SELECT 1
     FROM assessment_plan a

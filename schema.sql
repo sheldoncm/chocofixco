@@ -2,14 +2,6 @@
 -- CHOCOFIXCO - MODULE 8 DATABASE SCHEMA
 -- Backend Development: Express + MariaDB + EJS
 --
--- LEARNING NOTES:
--- CREATE TABLE defines the structure of a database table.
--- PRIMARY KEY uniquely identifies each record.
--- AUTO_INCREMENT generates a new ID automatically.
--- UNSIGNED prevents negative integer values.
--- FOREIGN KEY links records between related tables.
--- DECIMAL is suitable for storing monetary amounts.
--- ============================================================
 
 CREATE DATABASE IF NOT EXISTS chocofixco;
 USE chocofixco;
@@ -48,9 +40,7 @@ CREATE TABLE IF NOT EXISTS Orders (
     payment_status VARCHAR(30) NOT NULL DEFAULT 'Unpaid',
     total_amount DECIMAL(10,2) NOT NULL DEFAULT 0.00,
 
-    -- LEARNING NOTE:
-    -- Fulfilment determines whether an order is collected
-    -- for free or delivered for an additional S$10.
+    -- Collection is free; delivery costs S$10.
     fulfilment_method VARCHAR(20) NOT NULL DEFAULT 'Collection',
     delivery_address VARCHAR(255),
     postal_code VARCHAR(6),

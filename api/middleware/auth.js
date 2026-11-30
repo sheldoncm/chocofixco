@@ -1,15 +1,8 @@
-// LEARNING NOTE: REUSABLE EXPRESS MIDDLEWARE
-// Middleware runs before the route handler.
-// Authentication identifies the user.
-// Authorisation determines what the user may access.
-// Reusing middleware avoids duplicating security logic.
 
 const jwt = require('jsonwebtoken');
 const db = require('../db');
 
-// LEARNING NOTE: SESSION ISOLATION
-// Customer and administrator sessions use different cookies.
-// JWT audiences and database roles prevent cross-portal access.
+// Separate cookies, JWT audiences and database roles prevent cross-portal access.
 
 const COOKIES = {
     customer: 'chocofix_session',
@@ -119,9 +112,7 @@ function requireAuth(req, res, next) {
     next();
 }
 
-// LEARNING NOTE: ROLE-BASED ACCESS CONTROL
-// Frontend navigation is not a security boundary.
-// Express independently verifies administrator access.
+// Administrator access must be enforced server-side.
 
 function requireAdmin(req, res, next) {
     if (!req.admin || req.admin.role !== 'admin') {

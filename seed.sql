@@ -1,15 +1,7 @@
 -- ============================================================
 -- CHOCOFIXCO - MODULE 8 SAMPLE PRODUCT DATA
 --
--- LEARNING NOTES:
--- INSERT INTO adds records to a database table.
--- SELECT retrieves records.
--- WHERE filters records using a condition.
--- NOT EXISTS prevents duplicate sample products.
---
 -- Prices and stock quantities are demonstration values.
--- Product names, descriptions and images come from Module 5.
--- ============================================================
 
 USE chocofixco;
 

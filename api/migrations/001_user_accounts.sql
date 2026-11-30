@@ -1,8 +1,4 @@
--- LEARNING NOTE: DATABASE DESIGN
--- Authentication is separated from customer records.
--- Foreign keys maintain relationships between tables.
--- UNIQUE constraints prevent duplicate user accounts.
--- Existing customer and order records remain unchanged.
+-- Preserve existing customer and order records.
 
 CREATE TABLE IF NOT EXISTS Users (
     user_id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,

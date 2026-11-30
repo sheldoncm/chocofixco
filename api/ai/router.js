@@ -2,9 +2,7 @@ const { planRequest } = require('./planner');
 const { getProducts, calculateOrder } = require('./tools');
 const { runAgent } = require('./agent');
 
-// LEARNING NOTE: HYBRID AI ORCHESTRATION
-// Deterministic tools handle predictable requests.
-// Complex requests retain the Agentic RAG execution path.
+// Route predictable requests to deterministic tools and complex requests to Agentic RAG.
 
 const catalogue = 'ChocoFixCo live product catalogue';
 const policy = 'ChocoFixCo ordering policy';

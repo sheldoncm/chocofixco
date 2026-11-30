@@ -1,8 +1,6 @@
 const db = require('../db');
 const { retrieveKnowledge } = require('./retrieval');
 
-// LEARNING NOTE: AGENT TOOLS
-// Tools expose restricted capabilities to an AI agent.
 // The model cannot execute arbitrary SQL or write to the database.
 
 async function getProducts() {

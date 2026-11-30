@@ -1,11 +1,7 @@
 
 <%
-/*
- * MODULE 8 LEARNING NOTE:
- * EJS receives product records from the Express route.
- * These values provide a safe fallback for the summary
- * cards if the route has not supplied summary statistics.
- */
+// Fall back to product records when summary statistics are unavailable.
+
 const productSummary = typeof summary !== 'undefined' && summary
     ? summary
     : {
@@ -190,9 +186,7 @@ const productSummary = typeof summary !== 'undefined' && summary
     </div>
 
     <%
-        // LEARNING NOTE:
-        // Build sorting URLs using the current filter values.
-        // This keeps search criteria when a table heading is clicked.
+        // Preserve active filters when sorting.
         const currentFilters = new URLSearchParams({
             name,
             availability,
@@ -351,12 +345,12 @@ const productSummary = typeof summary !== 'undefined' && summary
 </section>
 
 
-<!--
-  MODULE 8 LEARNING NOTE:
-  The HTML dialog element displays a confirmation modal.
-  JavaScript changes the form action for the selected product.
-  The actual database DELETE still happens in Express via POST.
--->
+
+
+
+
+
+
 
 <dialog id="cf-delete-dialog" class="cf-delete-dialog">
     <div class="cf-modal-content">
@@ -390,12 +384,8 @@ const productSummary = typeof summary !== 'undefined' && summary
 </dialog>
 
 <script>
-/*
- * LEARNING NOTE:
- * showModal() opens a native browser dialog.
- * We use textContent to display the product name safely.
- * The form submits to the existing Express delete route.
- */
+// Use textContent to safely display product names.
+
 
 (() => {
     const dialog = document.getElementById('cf-delete-dialog');

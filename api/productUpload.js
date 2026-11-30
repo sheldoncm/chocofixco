@@ -51,7 +51,7 @@ const upload = multer({
 });
 
 /*
- * SECURITY LEARNING NOTE:
+ * Image upload security:
  * A browser-supplied MIME type is not proof of file content.
  * Verify file signatures after upload.
  *

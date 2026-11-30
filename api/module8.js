@@ -1,14 +1,7 @@
 // CHOCOFIXCO - MODULE 8 EXPRESS APPLICATION
 // Backend Development: Express + MariaDB + EJS
 //
-// LEARNING NOTES:
-// Express handles HTTP requests and responses.
-// EJS generates HTML on the server using dynamic data.
-// express-ejs-layouts provides a reusable page layout.
-// express.static serves CSS, JavaScript and image files.
-// Routers help organise related application features.
-//
-// Module 5's MongoDB application remains in api/index.js.
+// The legacy MongoDB application remains in api/index.js.
 
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 
@@ -44,8 +37,6 @@ app.set('layout', 'layouts/base');
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// LEARNING NOTE: REUSABLE AUTHENTICATION MIDDLEWARE
-// Identify the current user before protected routes execute.
 app.use(sameOriginWrites);
 app.use(optionalAuth);
 

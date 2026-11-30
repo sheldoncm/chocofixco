@@ -1,10 +1,7 @@
 const knowledge = require('./knowledge/chocolate.json');
 const { embed, cosineSimilarity } = require('./embeddings');
 
-// LEARNING NOTE: SEMANTIC RAG
-// Embed the knowledge corpus, embed the user's query,
-// rank documents by similarity and retrieve relevant context.
-// The small corpus does not require a separate vector database.
+// The small knowledge corpus does not require a separate vector database.
 
 let indexPromise;
 

@@ -41,10 +41,7 @@
                    max="<%= Math.min(10, Number(product.stock_quantity)) %>"
                    value="1" required>
 
-            <!-- LEARNING NOTE:
-                 Radio buttons let customers choose one fulfilment method.
-                 Delivery costs S$10 per order, not per product.
-            -->
+            <!-- Delivery costs S$10 per order. -->
             <label>Fulfilment method</label>
             <div class="fulfilment-options">
                 <label>
@@ -109,14 +106,8 @@
 </section>
 
 <script>
-/*
- * LEARNING NOTE: CLIENT-SIDE INTERACTION
- *
- * The form shows delivery fields only when needed.
- * JavaScript updates the estimated total.
- * The Express backend must independently validate
- * the fulfilment method and calculate the final fee.
- */
+// The backend validates fulfilment and calculates the final fee.
+
 const quantityInput = document.getElementById('quantity');
 const totalOutput = document.getElementById('order-total');
 const dateInput = document.getElementById('collection_date');

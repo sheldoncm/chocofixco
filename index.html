@@ -10,18 +10,18 @@
 
 <body>
 
-    <!-- ===== CUSTOMER-FACING NAVIGATION ===== -->
+    
     <header class="site-header">
         <nav class="nav-container" aria-label="Main navigation">
             <a class="brand" href="#">
                 <img src="images/chocofixco-products/01_logo.png" alt="ChocoFixCo">
             </a>
 
-            <!-- ===== MOBILE HAMBURGER BUTTON =====
-                 aria-label gives the button an accessible name.
-                 aria-expanded tells assistive technology whether
-                 the mobile menu is currently open or closed.
-            -->
+            
+
+
+
+
             <button
                 class="menu-toggle"
                 id="menu-toggle"
@@ -44,13 +44,13 @@
 
     <main>
 
-        <!-- =================================================
-             ===== HOME / HERO =====
-             =================================================
-             This is a CUSTOMER-FACING website.
-             The hero introduces the product and gives the customer
-             one clear next step: explore the chocolate collection.
-        -->
+        
+
+
+
+
+
+
         <section id="home" class="hero">
             <div class="hero-content">
                 <p class="eyebrow">HANDMADE CHOCOLATE TREATS</p>
@@ -65,22 +65,22 @@
                 </div>
             </div>
 
-            <!-- ===== HERO CAROUSEL =====
-                 CAROUSEL = several images shown in the same space.
-                 JavaScript changes the image when the customer uses
-                 the Previous / Next controls or the indicator dots.
-            -->
+            
+
+
+
+
             <div class="hero-visual" id="hero-carousel">
                 <img
                     id="hero-carousel-image"
                     src="images/chocofixco-products/03_hero.jpg"
                     alt="ChocoFixCo handmade chocolate selection">
 
-                <!-- ===== FLOATING CTA =====
-                     CTA = Call To Action.
-                     position:absolute in CSS places this button
-                     over the hero image.
-                -->
+                
+
+
+
+
                 <a class="hero-floating-cta" href="#chocolates">Shop Chocolates</a>
 
                 <button
@@ -104,7 +104,7 @@
         </section>
 
 
-        <!-- ===== PRODUCT COLLECTION ===== -->
+        
         <section id="chocolates" class="content-section">
             <div class="section-heading">
                 <p class="eyebrow">OUR COLLECTION</p>
@@ -143,10 +143,10 @@
                     <a href="#order-now" class="product-order-link" data-product="Custom Chocolate Order">Order this</a>
                 </article>
 
-                <!-- ===== PRODUCT CARD 4: PARTY PACK =====
-                     Same product value as the order form option.
-                     data-product lets JavaScript preselect this product.
-                -->
+                
+
+
+
                 <article class="product-card">
                     <img
                         class="product-image"
@@ -157,7 +157,7 @@
                     <a href="#order-now" class="product-order-link" data-product="Party Pack">Order this</a>
                 </article>
 
-                <!-- ===== PRODUCT CARD 5: SEASONAL BOX ===== -->
+                
                 <article class="product-card">
                     <img
                         class="product-image"
@@ -178,7 +178,7 @@
         </section>
 
 
-        <!-- ===== ORDER FORM ===== -->
+        
         <section id="order-now" class="order-section">
             <div class="section-heading">
                 <p class="eyebrow">ORDER NOW</p>
@@ -225,7 +225,7 @@
         </section>
 
 
-        <!-- ===== CUSTOMER ORDER HISTORY ===== -->
+        
         <section id="my-orders" class="content-section">
             <div class="section-heading">
                 <p class="eyebrow">MY ORDERS</p>
@@ -237,11 +237,11 @@
                 <p>No orders yet.</p>
             </div>
 
-            <!-- ===== LIVE REST API ASSESSMENT DEMONSTRATION =====
-                 GET retrieves orders from the MongoDB-backed REST API.
-                 PUT saves the complete orders collection.
-                 This section is for showing the lecturer the API.
-            -->
+            
+
+
+
+
             <div class="api-demo" aria-label="Live REST API demonstration">
                 <p class="api-demo-label">LIVE REST API · ASSESSMENT DEMO</p>
                 <h3>MongoDB REST API</h3>
@@ -256,11 +256,11 @@
 
     </main>
 
-    <!-- ===== CUSTOM COLLECTION CONFIRMATION MODAL =====
-         <dialog> is a native HTML element, styled by our CSS.
-         JavaScript showModal() opens it and the close event
-         returns the customer's choice without browser confirm().
-    -->
+    
+
+
+
+
     <dialog id="collection-dialog" class="collection-dialog" aria-labelledby="collection-dialog-title" aria-describedby="collection-dialog-description">
         <form method="dialog">
             <p class="eyebrow">ORDER COLLECTION</p>
@@ -273,11 +273,11 @@
         </form>
     </dialog>
 
-    <!-- ===== CUSTOM CANCEL ORDER MODAL / UI UX =====
-         Native HTML dialog styled using the same design as
-         collection confirmation. No browser confirm() popup.
-         form method="dialog" closes with the button's value.
-    -->
+    
+
+
+
+
     <dialog id="cancel-dialog" class="collection-dialog" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-description">
         <form method="dialog">
             <p class="eyebrow">ORDER CANCELLATION</p>
@@ -290,11 +290,11 @@
         </form>
     </dialog>
 
-    <!-- ===== BACK TO TOP ===== -->
+    
     <a class="back-to-top" href="#" aria-label="Back to top" title="Back to top">↑</a>
 
 
-    <!-- ===== CUSTOMER-FACING FOOTER ===== -->
+    
     <footer>
         <div class="footer-container">
             <div class="footer-brand">
@@ -302,19 +302,19 @@
                 <p>Chocolate made for happy moments.</p>
             </div>
 
-            <!-- ===== ASSESSMENT: API TECHNOLOGY SUMMARY =====
-                 REST API = communication with the ChocoFixCo Express API.
-                 GET retrieves orders; PUT saves the orders JSON document.
-                 Axios performs HTTP requests with async/await.
-                 This is a static technology summary, not a live status.
-            -->
+            
+
+
+
+
+
             <div class="footer-api-notes" aria-label="Technology and API summary">
                 <p class="footer-api-heading">Technology &amp; API</p>
-                <!-- ===== LIVE API STATUS / DOM UPDATES =====
-                     JavaScript updates these IDs after real Axios requests.
-                     Status means last observed API result, not a permanent
-                     server connection. No extra polling is required.
-                -->
+                
+
+
+
+
                 <p>Cloud Data: MongoDB Atlas via Express REST API</p>
                 <p>Connection: <strong id="footer-api-connection" role="status" aria-live="polite">Loading</strong></p>
                 <p>Last API Action: <span id="footer-api-action">GET</span></p>
@@ -326,11 +326,11 @@
     </footer>
 
 
-    <!-- ===== JAVASCRIPT FILE ORDER =====
-         Axios     = AJAX / HTTP library
-         data.js   = API configuration
-         script.js = application logic
-    -->
+    
+
+
+
+
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
     <script src="data.js"></script>
     <script src="script.js"></script>

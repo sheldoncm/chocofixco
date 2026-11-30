@@ -58,7 +58,6 @@ export default function Checkout({ params }) {
   }, [id])
 
   // Authenticated checkout uses the customer's account identity.
-  // Customer order preferences use controlled form inputs.
 
   const customerId = customer?.customer_id
 
@@ -107,7 +106,6 @@ export default function Checkout({ params }) {
 
   const delivery = form.fulfilment_method === 'Delivery'
 
-  // Derived state: React recalculates the estimate when inputs change.
   // The server independently validates the actual final amount.
   const total = product
     ? (Math.round(Number(product.price) * 100)
@@ -118,7 +116,6 @@ export default function Checkout({ params }) {
     event.preventDefault()
     if (submitting.current) return
 
-    // Client-side validation improves the customer experience.
     // Server-side validation remains authoritative.
     if (form.collection_date < earliestOrderDate()) {
       setError('Please select a date at least two days in advance.')

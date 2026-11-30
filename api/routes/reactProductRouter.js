@@ -1,19 +1,9 @@
-// CHOCOFIXCO - REACT PRODUCT REST API
-// Express handles HTTP requests.
-// MariaDB stores persistent application data.
-// REST endpoints return JSON instead of rendered EJS pages.
-// React retrieves this JSON using Axios.
-// GET    = Read
-// POST   = Create
-// PUT    = Update
-// DELETE = Delete
 
 const express = require('express');
 const db = require('../db');
 
 const router = express.Router();
 
-// READ: Retrieve active products for the customer storefront.
 router.get('/', async (req, res) => {
     try {
         const [products] = await db.execute(`
@@ -24,7 +14,6 @@ router.get('/', async (req, res) => {
             ORDER BY product_id
         `);
 
-        // res.json() sends structured data to the React frontend.
         res.json(products);
 
     } catch (error) {

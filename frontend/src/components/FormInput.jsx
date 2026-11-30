@@ -1,9 +1,5 @@
 import { useState } from 'react'
 
-// The parent supplies labels, values and event handlers.
-// Controlled inputs receive their values from React state.
-// Local useState controls password visibility independently
-// for each instance of this reusable component.
 
 export default function FormInput(props) {
   const [showPassword, setShowPassword] = useState(false)

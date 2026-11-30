@@ -5,10 +5,6 @@ const {
     retrieveKnowledge
 } = require('./tools');
 
-// LEARNING NOTE: AGENTIC RAG
-// Unlike fixed retrieval, an agent can select tools,
-// evaluate their results and request additional evidence.
-// The application controls permissions and execution limits.
 
 const definitions = [
     {

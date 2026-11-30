@@ -1,8 +1,5 @@
 const { request } = require('./llm');
 
-// LEARNING NOTE: EMBEDDINGS
-// Embeddings represent text as numerical vectors.
-// Similar meanings should produce similar vector representations.
 
 async function embed(input) {
     const texts = Array.isArray(input) ? input : [input];

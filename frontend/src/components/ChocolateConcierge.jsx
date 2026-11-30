@@ -11,8 +11,6 @@ import {
 } from '../utils/conciergeOrders'
 import './ChocolateConcierge.css'
 
-// State controls visibility, dimensions and conversation history.
-// Refs support pointer interactions and automatic scrolling.
 
 const welcome = {
   role: 'assistant',

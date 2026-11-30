@@ -5,10 +5,6 @@ const {
     retrieveKnowledge
 } = require('./tools');
 
-// LEARNING NOTE: STRUCTURED AGENTIC ORCHESTRATION
-// The LLM interprets natural language and selects actions.
-// Application code validates and executes restricted tools.
-// Product names and monetary values come from live data.
 
 const schema = {
     type: 'object',

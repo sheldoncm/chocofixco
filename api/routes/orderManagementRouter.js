@@ -23,14 +23,12 @@ function validId(value) {
         Number(value) <= 4294967295;
 }
 
-// ------------------------------------------------------------
 // READ + SEARCH + FILTER + AGGREGATION
 //
 // LEFT JOIN includes orders even when optional related
 // information is absent.
 //
 // COUNT and SUM demonstrate aggregate SQL queries.
-// ------------------------------------------------------------
 
 router.get('/', async (req, res, next) => {
     try {
@@ -133,12 +131,10 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// ------------------------------------------------------------
 // READ ONE ORDER
 //
 // The first query retrieves the customer and order.
 // The second retrieves its related order items.
-// ------------------------------------------------------------
 
 router.get('/:id', async (req, res, next) => {
     try {

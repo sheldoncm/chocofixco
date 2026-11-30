@@ -1,4 +1,3 @@
-// ============================================================
 // CHOCOFIXCO - MODULE 8 EXPRESS APPLICATION
 // Backend Development: Express + MariaDB + EJS
 //
@@ -10,7 +9,6 @@
 // Routers help organise related application features.
 //
 // Module 5's MongoDB application remains in api/index.js.
-// ============================================================
 
 require('dotenv').config({ path: require('path').join(__dirname, '.env') });
 

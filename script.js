@@ -1,4 +1,3 @@
-// =========================================================
 // CHOCOFIXCO - JAVASCRIPT NOTES
 //
 // HTML = WHAT is on the page
@@ -26,12 +25,9 @@
 //     JSONBin API configured in data.js
 // CRUD:
 //     Create, Read, Update and Delete/Cancel customer orders
-// =========================================================
 
 
-// =========================================================
 // ===== REFRESH: RETURN TO HOMEPAGE / SCROLL RESTORATION =====
-// =========================================================
 // Browsers may remember the last scroll position after reload.
 // history.scrollRestoration = "manual" prevents that behaviour.
 // pageshow handles a normal reload and browser back/forward cache.
@@ -56,9 +52,7 @@ window.addEventListener("pageshow", function() {
 });
 
 
-// =========================================================
 // ===== ARRAY =====
-// =========================================================
 //
 // Stores all our order objects.
 
@@ -68,9 +62,7 @@ window.addEventListener("pageshow", function() {
 let orders = [];
 
 
-// =========================================================
 // ===== EDITING STATE =====
-// =========================================================
 //
 // JavaScript needs to remember whether we are:
 //
@@ -93,9 +85,7 @@ let orders = [];
 let editingIndex = -1;
 
 
-// =========================================================
 // ===== DOM SELECTION =====
-// =========================================================
 //
 // JavaScript finds the HTML elements
 // that it needs to work with.
@@ -141,10 +131,8 @@ const submitButton =
 
 
 
-// =========================================================
 // ===== RESPONSIVE HAMBURGER MENU =====
 // ===== LO7: DOM SELECTION / LO8: EVENT HANDLER =====
-// =========================================================
 //
 // ASSESSMENT / ORAL QUESTIONS:
 //
@@ -164,7 +152,6 @@ const submitButton =
 // Q: How is the website mobile responsive?
 // A: CSS media queries change the layout on smaller screens,
 //    and JavaScript controls the hamburger navigation.
-// =========================================================
 
 const menuToggle =
     document.getElementById("menu-toggle");
@@ -251,10 +238,8 @@ for (const navigationLink of mobileNavigationLinks) {
 }
 
 
-// =========================================================
 // ===== HERO CAROUSEL =====
 // ===== ARRAY + INDEX + EVENTS + DOM MANIPULATION =====
-// =========================================================
 //
 // CAROUSEL = multiple images displayed in the same area.
 // The floating "Shop Chocolates" CTA is positioned in CSS.
@@ -281,7 +266,6 @@ for (const navigationLink of mobileNavigationLinks) {
 // Q: Why use a FUNCTION?
 // A: showHeroSlide() keeps the carousel update logic in
 //    one reusable block instead of repeating the same code.
-// =========================================================
 
 const heroSlides = [
     {
@@ -397,18 +381,14 @@ for (const carouselDot of carouselDots) {
 }
 
 
-// =========================================================
 // ===== QUANTITY LIMITS =====
-// =========================================================
 
 const minimumQuantity = 1;
 
 const maximumQuantity = 10;
 
 
-// =========================================================
 // ===== UPDATE QUANTITY BUTTONS =====
-// =========================================================
 
 function updateQuantityButtons() {
 
@@ -424,9 +404,7 @@ function updateQuantityButtons() {
 }
 
 
-// =========================================================
 // ===== QUANTITY - BUTTON =====
-// =========================================================
 
 decreaseQuantityButton.addEventListener("click", function() {
 
@@ -448,9 +426,7 @@ decreaseQuantityButton.addEventListener("click", function() {
 });
 
 
-// =========================================================
 // ===== QUANTITY + BUTTON =====
-// =========================================================
 
 increaseQuantityButton.addEventListener("click", function() {
 
@@ -472,9 +448,7 @@ increaseQuantityButton.addEventListener("click", function() {
 });
 
 
-// =========================================================
 // ===== MANUAL QUANTITY INPUT =====
-// =========================================================
 
 quantityInput.addEventListener("input", function() {
 
@@ -506,9 +480,7 @@ quantityInput.addEventListener("input", function() {
 updateQuantityButtons();
 
 
-// =========================================================
 // ===== DATE PICKER =====
-// =========================================================
 
 collectionDateInput.addEventListener("click", function() {
 
@@ -517,9 +489,7 @@ collectionDateInput.addEventListener("click", function() {
 });
 
 
-// =========================================================
 // ===== DATE VALIDATION =====
-// =========================================================
 //
 // Collection dates cannot be in the past.
 
@@ -553,9 +523,7 @@ collectionDateInput.min =
     todayDate;
 
 
-// =========================================================
 // ===== LO10 / LO11 / LO12: AJAX + ASYNC + API =====
-// =========================================================
 //
 // ORAL ANSWER:
 //
@@ -572,12 +540,9 @@ collectionDateInput.min =
 //
 // HTTP GET = READ data.
 // HTTP PUT = UPDATE/REPLACE the JSON document.
-// =========================================================
 
 
-// =========================================================
 // ===== HTTP GET / CRUD READ =====
-// =========================================================
 //
 // The lecturer's Axios style is:
 //
@@ -605,9 +570,7 @@ const apiFeedback = document.getElementById("api-feedback");
 const apiRefreshButton = document.getElementById("api-refresh");
 const apiSaveButton = document.getElementById("api-save");
 
-// =========================================================
 // ===== LIVE API STATUS / DOM / CONDITIONAL STATEMENTS =====
-// =========================================================
 // Axios GET/PUT are asynchronous HTTP requests.
 // We update the footer when a request starts and finishes.
 // Connected = the LAST request succeeded, not continuous uptime.
@@ -723,9 +686,7 @@ async function saveOrders() {
 
 
 
-// =========================================================
 // ===== DOM MANIPULATION / CRUD READ =====
-// =========================================================
 //
 // displayOrders() changes the webpage using the DOM.
 //
@@ -738,12 +699,9 @@ async function saveOrders() {
 // appendChild()
 //
 // These satisfy DOM interaction requirements.
-// =========================================================
 
 
-// =========================================================
 // ===== LO6: FUNCTION RETURN VALUE PASSED AS ARGUMENT =====
-// =========================================================
 //
 // ASSESSMENT REQUIREMENT:
 //
@@ -771,7 +729,6 @@ async function saveOrders() {
 // createOrderCardContent() returns a value.
 // I pass that returned value as the second argument
 // of setOrderCardContent().
-// =========================================================
 
 // ===== PRODUCT IMAGE LOOKUP / OBJECT =====
 // Each product name is matched to an existing local image.
@@ -814,9 +771,7 @@ function setOrderCardContent(element, content) {
 }
 
 
-// =========================================================
 // ===== LO7: DOM MANIPULATION =====
-// =========================================================
 //
 // The customer order cards below demonstrate DOM selection
 // and DOM property changes.
@@ -838,12 +793,9 @@ function setOrderCardContent(element, content) {
 // ORAL ANSWER:
 // "I use JavaScript to select HTML elements and change
 // their properties when the customer interacts with the page."
-// =========================================================
 
 
-// =========================================================
 // ===== DISPLAY ORDERS FUNCTION =====
-// =========================================================
 //
 // Reads our orders array and displays
 // the orders on the webpage.
@@ -855,9 +807,7 @@ function displayOrders() {
     orderList.innerHTML = "";
 
 
-    // =====================================================
     // ===== LOOP =====
-    // =====================================================
     //
     // Start at index 0.
     //
@@ -875,9 +825,7 @@ function displayOrders() {
             orders[index];
 
 
-        // =================================================
         // ===== CREATE ORDER CARD =====
-        // =================================================
         //
         // JavaScript creates a new <div>.
 
@@ -885,9 +833,7 @@ function displayOrders() {
             document.createElement("div");
 
 
-        // =================================================
         // ===== ADD CSS CLASS =====
-        // =================================================
         //
         // classList.add() gives our new <div>
         // a CSS class.
@@ -933,9 +879,7 @@ function displayOrders() {
         const isCompleted = order.orderStatus === "Completed";
 
 
-        // =================================================
         // ===== CRUD: UPDATE - EDIT BUTTON =====
-        // =================================================
 
         const editButton =
             document.createElement("button");
@@ -987,9 +931,7 @@ function displayOrders() {
                 "Update Order";
 
 
-            // =================================================
             // ===== SCROLL TO FORM =====
-            // =================================================
             //
             // Move the user back to the form
             // after clicking Edit Order.
@@ -1012,9 +954,7 @@ function displayOrders() {
         }
 
 
-        // =================================================
         // ===== CRUD: DELETE =====
-        // =================================================
 
         const deleteButton =
             document.createElement("button");
@@ -1125,18 +1065,14 @@ function displayOrders() {
         }
 
 
-        // =================================================
         // ===== ADD ORDER CARD TO DOM =====
-        // =================================================
 
         orderList.appendChild(orderCard);
 
     }
 
 
-    // =====================================================
     // ===== EMPTY ORDER LIST =====
-    // =====================================================
 
     if (orders.length === 0) {
 
@@ -1148,9 +1084,7 @@ function displayOrders() {
 }
 
 
-// =========================================================
 // ===== PRODUCT CARD EVENTS =====
-// =========================================================
 //
 // querySelectorAll() selects ALL product order links.
 // for...of loops through them.
@@ -1158,7 +1092,6 @@ function displayOrders() {
 //
 // This gives the customer a smoother journey from
 // browsing a product to placing an order.
-// =========================================================
 
 const productOrderLinks =
     document.querySelectorAll(".product-order-link");
@@ -1175,10 +1108,8 @@ for (const productOrderLink of productOrderLinks) {
 }
 
 
-// =========================================================
 // ===== LO8: EVENT DRIVEN PROGRAMMING =====
 // ===== FORM SUBMIT EVENT =====
-// =========================================================
 //
 // ORAL ANSWER:
 //
@@ -1192,7 +1123,6 @@ for (const productOrderLink of productOrderLinks) {
 // submit -> Add/Update order
 //
 // addEventListener() connects the event to a function.
-// =========================================================
 
 // ===== CUSTOMER NOTIFICATION / DOM MANIPULATION =====
 // Creates a temporary on-screen message without alert().
@@ -1226,9 +1156,7 @@ orderForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
 
-    // =====================================================
     // ===== READ INPUT VALUES =====
-    // =====================================================
 
     const customerName =
         customerNameInput.value;
@@ -1242,9 +1170,7 @@ orderForm.addEventListener("submit", async function(event) {
     const collectionDate =
         collectionDateInput.value;
 
-    // =====================================================
     // ===== LO5: OBJECT =====
-    // =====================================================
     //
     // One order is represented by one object.
     //
@@ -1295,9 +1221,7 @@ orderForm.addEventListener("submit", async function(event) {
     };
 
 
-    // =====================================================
     // ===== LO4: BRANCHING / COMPARISON =====
-    // =====================================================
     //
     // === is a comparison operator.
     //
@@ -1312,9 +1236,7 @@ orderForm.addEventListener("submit", async function(event) {
     const wasEditing = editingIndex !== -1;
     const targetOrderIndex = wasEditing ? editingIndex : orders.length;
 
-    // =====================================================
     // ===== CRUD: CREATE =====
-    // =====================================================
 
     if (editingIndex === -1) {
 
@@ -1325,9 +1247,7 @@ orderForm.addEventListener("submit", async function(event) {
     }
 
 
-    // =====================================================
     // ===== CRUD: UPDATE =====
-    // =====================================================
 
     else {
 
@@ -1348,10 +1268,8 @@ orderForm.addEventListener("submit", async function(event) {
 
     try {
 
-        // =================================================
         // ===== LO10: ASYNCHRONOUS OPERATION =====
         // ===== LO11: AJAX HTTP PUT =====
-        // =================================================
         //
         // await waits until saveOrders() finishes.
 
@@ -1361,9 +1279,7 @@ orderForm.addEventListener("submit", async function(event) {
             orders.push(await createOrder(order));
         }
 
-        // =================================================
         // ===== CRUD: READ / DOM UPDATE =====
-        // =================================================
 
         displayOrders();
 
@@ -1418,9 +1334,7 @@ orderForm.addEventListener("submit", async function(event) {
 });
 
 
-// =========================================================
 // ===== LO6: STRUCTURED PROGRAMMING =====
-// =========================================================
 //
 // ORAL ANSWER:
 //
@@ -1437,13 +1351,9 @@ orderForm.addEventListener("submit", async function(event) {
 //
 // This makes the program easier to read,
 // test and maintain.
-// =========================================================
 
 
-// =========================================================
-// =========================================================
 // ===== CUSTOM COLLECTION MODAL / EVENTS / PROMISE =====
-// =========================================================
 // Q: Why not use confirm()?
 // A: The HTML <dialog> allows a branded, accessible popup.
 // Q: What does showModal() do?
@@ -1510,7 +1420,6 @@ apiSaveButton.addEventListener("click", async function() {
 });
 
 // ===== INITIAL API CALL =====
-// =========================================================
 //
 // When the webpage opens:
 //

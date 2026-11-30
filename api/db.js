@@ -1,4 +1,3 @@
-// ============================================================
 // CHOCOFIXCO - DATABASE CONNECTION
 // Module 8: Express + MariaDB + EJS
 //
@@ -6,7 +5,6 @@
 // mysql2/promise allows us to use async/await with SQL queries.
 // A connection pool reuses database connections efficiently.
 // Environment variables keep database credentials out of code.
-// ============================================================
 
 require('dotenv').config();
 

@@ -4,6 +4,7 @@ import { adminAtom } from './state/auth'
 import Header from './components/Header'
 import AdminHeader from './components/AdminHeader'
 import Footer from './components/Footer'
+import ChocolateConcierge from './components/ChocolateConcierge'
 import Home from './pages/Home'
 import Backend from './pages/Backend'
 import ManageProducts from './pages/ManageProducts'
@@ -125,7 +126,11 @@ export default function App() {
           <Route path="/order/confirmation/:id"
             component={Confirmation} />
           <Route path="/order/:id">
-            {params => <Checkout key={params.id} params={params} />}
+            {params => (
+              <ProtectedRoute role="customer">
+                <Checkout key={params.id} params={params} />
+              </ProtectedRoute>
+            )}
           </Route>
           <Route path="/manage/orders">
             <ProtectedRoute role="admin">
@@ -148,6 +153,7 @@ export default function App() {
         </Switch>
       </main>
       {!isAdminPage && <Footer />}
+      {!isAdminPage && <ChocolateConcierge />}
     </>
   )
 }

@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSetAtom } from 'jotai'
 import { Link, useLocation } from 'wouter'
 import axios from 'axios'
+import { resumeOrderPath } from '../state/orderDraft'
 import FormInput from '../components/FormInput'
 import BusinessFields from '../components/BusinessFields'
 import GoogleSignIn from '../components/GoogleSignIn'
@@ -63,7 +64,7 @@ export default function Register() {
         message: response.data.message || 'Your account has been created.'
       })
 
-      navigate('/account')
+      navigate(resumeOrderPath())
     } catch (error) {
       setError(
         error.response?.data?.error ||

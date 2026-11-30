@@ -226,3 +226,61 @@ No actual online payments are processed.
 AI assistance was used for implementation, troubleshooting,
 documentation and migration guidance. The application is
 developed and tested locally using Visual Studio Code.
+
+## React Application and AI Chocolate Concierge
+
+The React storefront uses Vite, Axios, Wouter,
+Bootstrap CSS and Jotai.
+
+### Local development
+
+Prerequisites:
+- Node.js and npm
+- Existing MariaDB database on port 3307
+- Ollama on port 11434
+- Ollama models: qwen3:4b and nomic-embed-text
+- Local environment configuration
+
+Backend:
+    cd api
+    npm install
+    node module8.js
+
+Frontend (separate terminal):
+    cd frontend
+    npm install
+    npm run dev
+
+Application: http://127.0.0.1:5173
+
+### AI capabilities
+
+- Retrieval-augmented generation (RAG)
+- Product recommendations using live product data
+- Conversational order creation, retrieval,
+  modification and cancellation
+- Explicit confirmation before order transactions
+- Authenticated customer access
+
+### Learning notes
+
+- React hooks manage reactive application state.
+- Components and props support reusable interfaces.
+- Wouter provides single-page application routing.
+- Jotai supports shared application state.
+- Axios connects the frontend to REST APIs.
+- Express middleware handles authentication and authorisation.
+- MariaDB transactions protect order and inventory consistency.
+- Agentic RAG combines knowledge retrieval with tool execution.
+- Transaction confirmation preserves customer control.
+
+### Verification
+
+Conversational order CRUD and production frontend build
+have been successfully tested.
+
+Google SSO runtime testing, mobile verification and
+formal assessment submission remain deferred.
+
+Never commit real environment files or credentials.
+Do not reseed an existing database.

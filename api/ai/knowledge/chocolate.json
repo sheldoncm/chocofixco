@@ -1,0 +1,38 @@
+[
+  {
+    "id": "shop-ordering",
+    "title": "ChocoFixCo ordering policy",
+    "text": "ChocoFixCo chocolates are made to order. Customers must select a collection or delivery date at least two calendar days in advance, Singapore time. Self collection is free. Home delivery costs SGD 10 per order. Orders are recorded as pending and unpaid. The current ordering limit is 10 units per order.",
+    "source": "ChocoFixCo ordering policy"
+  },
+  {
+    "id": "shop-allergens",
+    "title": "Ingredients and dietary information",
+    "text": "Verified product ingredients, allergen information and dietary certifications are not currently available. Customers with allergies or dietary restrictions should obtain confirmation from ChocoFixCo before ordering. Never assume a product is nut-free, dairy-free, vegan or halal.",
+    "source": "ChocoFixCo information limitations"
+  },
+  {
+    "id": "chocolate-storage",
+    "title": "Chocolate storage",
+    "text": "Chocolate is generally best stored in a cool, dry place away from direct sunlight, moisture and strong odours. Storage requirements depend on ingredients and fillings. Follow product-specific instructions where available.",
+    "source": "General chocolate knowledge"
+  },
+  {
+    "id": "chocolate-gifting",
+    "title": "Choosing chocolate gifts",
+    "text": "Chocolate gifts can suit birthdays, anniversaries, appreciation, celebrations and corporate gifting. Consider the recipient's preferences, dietary requirements, budget, presentation and required quantity.",
+    "source": "General gifting guidance"
+  },
+  {
+    "id": "chocolate-types",
+    "title": "Chocolate varieties",
+    "text": "Dark chocolate typically contains cocoa solids and cocoa butter. Milk chocolate generally includes milk ingredients. White chocolate contains cocoa butter but not non-fat cocoa solids. Exact ingredients vary by manufacturer.",
+    "source": "General chocolate knowledge"
+  },
+  {
+    "id": "flavour-pairing",
+    "title": "Chocolate flavour pairing",
+    "text": "Dark chocolate can pair well with coffee, berries and citrus. Milk chocolate often pairs with caramel and vanilla. White chocolate can complement tart fruits. These are general pairing suggestions, not verified ChocoFixCo product ingredients.",
+    "source": "General chocolate knowledge"
+  }
+]

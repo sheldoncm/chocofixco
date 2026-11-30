@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useSetAtom } from 'jotai'
 import { Link, useLocation } from 'wouter'
 import axios from 'axios'
+import { resumeOrderPath } from '../state/orderDraft'
 import FormInput from './FormInput'
 import GoogleSignIn from './GoogleSignIn'
 import { userAtom, adminAtom, flashAtom } from '../state/auth'
@@ -46,7 +47,7 @@ export default function LoginForm(props) {
         }!`
       })
 
-      navigate(user.role === 'admin' ? '/backend' : '/account')
+      navigate(user.role === 'admin' ? '/backend' : resumeOrderPath())
     } catch (error) {
       setError(
         error.response?.data?.error || 'Unable to sign in.'

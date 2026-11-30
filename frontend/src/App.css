@@ -127,3 +127,69 @@
     padding: 40px 20px;
   }
 }
+
+
+/* Premium made-to-order storefront refinements.
+   Existing brand colours and imagery are retained. */
+
+.boutique-hero-copy h1 {
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+}
+
+.boutique-hero-copy > p {
+  line-height: 1.8;
+}
+
+.boutique-hero-footnote {
+  letter-spacing: 0.12em;
+  line-height: 1.7;
+}
+
+.boutique-section-top h2,
+.boutique-story-content h2 {
+  letter-spacing: -0.025em;
+}
+
+.boutique-product-card {
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.boutique-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(70, 45, 30, 0.08);
+}
+
+.boutique-product-info > p {
+  line-height: 1.7;
+}
+
+.boutique-product-title-row strong {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.boutique-available,
+.made-to-order-note {
+  font-size: 0.85rem;
+  letter-spacing: 0.035em;
+}
+
+.made-to-order-note {
+  opacity: 0.85;
+  line-height: 1.6;
+}
+
+.checkout-heading > p {
+  line-height: 1.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boutique-product-card {
+    transition: none;
+  }
+
+  .boutique-product-card:hover {
+    transform: none;
+  }
+}

@@ -28,18 +28,17 @@ export default function ProductCard({ product }) {
 
         <p>
           {product.description ||
-            'A chocolate treat to enjoy and share.'}
+            'Thoughtfully crafted for moments worth savouring.'}
         </p>
 
         <div className="boutique-product-meta">
           {available ? (
             <span className="boutique-available">
-              <span className="stock-dot"></span>
-              Available
+              Made to order
             </span>
           ) : (
             <span className="boutique-unavailable">
-              Sold out
+              Currently unavailable
             </span>
           )}
 
@@ -48,7 +47,7 @@ export default function ProductCard({ product }) {
               className="boutique-order-button"
               href={`/order/${product.product_id}`}
             >
-              Order Now <span aria-hidden="true">→</span>
+              Place Your Order <span aria-hidden="true">→</span>
             </Link>
           )}
         </div>

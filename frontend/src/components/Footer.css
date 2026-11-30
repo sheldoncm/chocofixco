@@ -1,0 +1,43 @@
+/* Premium light footer — React storefront only. */
+footer.site-footer {
+  background: #eee5d8;
+  color: #38271e;
+  border-top: 1px solid #dfd1bf;
+  padding: 44px 6% 22px;
+}
+
+footer.site-footer .footer-brand img {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+}
+
+footer.site-footer .footer-brand strong {
+  color: #38271e;
+  font-size: 16px;
+  letter-spacing: .3px;
+}
+
+footer.site-footer .footer-brand p {
+  color: #756253;
+  font-size: 13px;
+}
+
+footer.site-footer .footer-links a {
+  color: #604936;
+  font-size: 13px;
+}
+
+footer.site-footer .footer-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+footer.site-footer .footer-copyright {
+  color: #79695c;
+  margin-top: 30px;
+  padding-top: 18px;
+  border-top: 1px solid #dcd0bf;
+  font-size: 11px;
+  letter-spacing: .4px;
+}

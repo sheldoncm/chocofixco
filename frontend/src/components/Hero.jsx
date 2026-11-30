@@ -9,17 +9,18 @@ export default function Hero() {
         <div className="boutique-hero-copy">
             <div className="boutique-kicker">
                 <span className="kicker-line"></span>
-                CHOCOFIXCO COLLECTION
+                ARTISANAL CHOCOLATES
             </div>
 
             <h1>
-                Little bites.<br />
-                <em>Beautiful moments.</em>
+                Handcrafted.<br />
+                <em>Made to order.</em>
             </h1>
 
             <p>
-                Thoughtfully made chocolate treats for
-                sharing, celebrating and gifting.
+                Discover our collection of artisanal chocolates,
+                freshly crafted for you and thoughtfully
+                made for every occasion.
             </p>
 
             <div className="boutique-hero-actions">
@@ -30,7 +31,7 @@ export default function Hero() {
             </div>
 
             <div className="boutique-hero-footnote">
-                A LITTLE INDULGENCE, A LOT OF JOY
+                FRESHLY MADE · TWO DAYS' ADVANCE NOTICE
             </div>
         </div>
 

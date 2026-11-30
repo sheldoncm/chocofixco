@@ -14,18 +14,18 @@ export default function Story() {
         </div>
 
         <div className="boutique-story-content">
-            <p className="boutique-label">SWEET MOMENTS</p>
+            <p className="boutique-label">OUR PHILOSOPHY</p>
 
             <h2>
-                More than chocolate.<br />
-                <em>A little happiness.</em>
+                Thoughtfully crafted.<br />
+                <em>Beautifully shared.</em>
             </h2>
 
             <p>
-                Whether it's a gift for someone special,
-                a treat for yourself or a celebration
-                worth remembering, chocolate has a way
-                of making the moment sweeter.
+                We believe the finest moments deserve something
+                thoughtfully made. Every ChocoFixCo order
+                is prepared fresh, bringing a personal touch
+                to gifting, celebrations and everyday indulgence.
             </p>
 
             <a href="#collection" className="boutique-text-link">

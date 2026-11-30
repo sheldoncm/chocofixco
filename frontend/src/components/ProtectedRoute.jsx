@@ -1,5 +1,5 @@
 import { useAtomValue } from 'jotai'
-import { Redirect } from 'wouter'
+import { Redirect, useLocation } from 'wouter'
 import { userAtom, adminAtom } from '../state/auth'
 
 // LEARNING NOTE: CONDITIONAL RENDERING AND PROPS
@@ -9,6 +9,7 @@ import { userAtom, adminAtom } from '../state/auth'
 // Backend middleware independently enforces security.
 
 export default function ProtectedRoute(props) {
+  const [location] = useLocation()
   const user = useAtomValue(
     props.role === 'admin' ? adminAtom : userAtom
   )
@@ -22,6 +23,11 @@ export default function ProtectedRoute(props) {
   }
 
   if (!user) {
+    if (props.role === 'customer' &&
+        /^\/order\/[1-9]\d*$/.test(location)) {
+      sessionStorage.setItem('chocofixco-return-path', location)
+    }
+
     return (
       <Redirect to={
         props.role === 'admin' ? '/admin/login' : '/login'

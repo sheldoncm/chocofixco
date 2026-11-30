@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSetAtom } from 'jotai'
 import { useLocation } from 'wouter'
 import axios from 'axios'
+import { resumeOrderPath } from '../state/orderDraft'
 import { loadGoogle } from '../utils/googleAuth'
 import { userAtom, flashAtom } from '../state/auth'
 
@@ -71,7 +72,7 @@ export default function GoogleSignIn(props) {
                 message: `Welcome, ${user.full_name.split(' ')[0]}!`
               })
 
-              navigate('/account')
+              navigate(resumeOrderPath())
             } catch (error) {
               if (active) {
                 setError(

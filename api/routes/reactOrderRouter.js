@@ -3,24 +3,7 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 
-function validDate(value) {
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
-
-    const parsed = new Date(value + 'T00:00:00Z');
-
-    if (Number.isNaN(parsed.getTime()) ||
-        parsed.toISOString().slice(0, 10) !== value) return false;
-
-    const today = new Date();
-    const singaporeToday = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Singapore',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit'
-    }).format(today);
-
-    return value >= singaporeToday;
-}
+const { validDate } = require('../utils/orderDates');
 
 function validId(value) {
     const id = Number(value);
@@ -58,6 +41,20 @@ router.get('/:id', async (req, res, next) => {
 
 // CREATE: insert customer, order and order item.
 router.post('/:id', async (req, res, next) => {
+    // LEARNING NOTE: SERVER-SIDE ACCESS CONTROL
+    // Only authenticated customers may submit orders.
+    if (!req.user) {
+        return res.status(401).json({
+            error: 'Please sign in or register before placing an order.'
+        });
+    }
+
+    if (req.user.role !== 'customer') {
+        return res.status(403).json({
+            error: 'A customer account is required to place an order.'
+        });
+    }
+
     const name = String(req.body.full_name || '').trim();
     const email = String(req.body.email || '').trim();
     const phone = String(req.body.phone || '').trim();
@@ -88,6 +85,12 @@ router.post('/:id', async (req, res, next) => {
         /^[0-9]{6}$/.test(postalCode)
     );
 
+    if (!validDate(collectionDate)) {
+        return res.status(400).send(
+            'Please select a collection or delivery date at least two days in advance.'
+        );
+    }
+
     // Validate all user input before starting the transaction.
     if (!validId(req.params.id) ||
         !name || name.length > 150 ||
@@ -96,7 +99,6 @@ router.post('/:id', async (req, res, next) => {
         phone.length > 30 ||
         !Number.isSafeInteger(quantity) ||
         quantity < 1 || quantity > 10 ||
-        !validDate(collectionDate) ||
         !['Collection', 'Delivery'].includes(fulfilmentMethod) ||
         !deliveryDetailsValid) {
         return res.status(400).send(
@@ -130,7 +132,7 @@ router.post('/:id', async (req, res, next) => {
         if (product.stock_quantity < quantity) {
             await connection.rollback();
             return res.status(409).send(
-                'Not enough stock for the requested quantity.'
+                'The requested quantity exceeds our current production availability.'
             );
         }
 
@@ -153,31 +155,14 @@ router.post('/:id', async (req, res, next) => {
         const totalAmount = (totalCents / 100).toFixed(2);
         const deliveryFee = (deliveryFeeCents / 100).toFixed(2);
 
-        // DML INSERT 1: Customer.
-        // LEARNING NOTE: AUTHENTICATION AND DATA OWNERSHIP
-        // Registered customers reuse their linked customer ID.
-        // Guest customers receive a separate customer record.
-        // Never trust a customer ID supplied by the browser.
+        // Use only the authenticated customer's identity.
+        const customerId = req.user.customer_id;
 
-        let customerId;
-
-        if (req.user?.role === 'customer') {
-            customerId = req.user.customer_id;
-
-            if (!customerId) {
-                await connection.rollback();
-                return res.status(409).json({
-                    error: 'Customer account is incomplete.'
-                });
-            }
-        } else {
-            const [customerResult] = await connection.execute(
-                `INSERT INTO Customers (full_name, email, phone)
-                 VALUES (?, ?, ?)`,
-                [name, email, phone || null]
-            );
-
-            customerId = customerResult.insertId;
+        if (!customerId) {
+            await connection.rollback();
+            return res.status(409).json({
+                error: 'Customer account is incomplete.'
+            });
         }
 
         // DML INSERT 2: Order linked to Customer.

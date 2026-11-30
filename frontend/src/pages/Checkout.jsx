@@ -3,9 +3,10 @@ import { useSetAtom, useAtomValue } from 'jotai'
 import { useLocation, Link } from 'wouter'
 import axios from 'axios'
 import { confirmationAtom } from '../state/orders'
+import { orderDraftAtom } from '../state/orderDraft'
 import { productsAtom } from '../state/products'
 import { userAtom } from '../state/auth'
-import { money, apiError, singaporeToday } from '../utils/orders'
+import { money, apiError, earliestOrderDate } from '../utils/orders'
 
 // FF01: Reactive state and conditional rendering.
 // FF02: Controlled forms, radio buttons and POST requests.
@@ -14,6 +15,10 @@ import { money, apiError, singaporeToday } from '../utils/orders'
 
 export default function Checkout({ params }) {
   const id = params.id
+  const draft = useAtomValue(orderDraftAtom)
+  const setOrderDraft = useSetAtom(orderDraftAtom)
+  const matchingDraft = Number(draft?.product_id) === Number(id)
+    ? draft : null
   const user = useAtomValue(userAtom)
   const customer = user?.role === 'customer' ? user : null
 
@@ -32,8 +37,8 @@ export default function Checkout({ params }) {
     full_name: '',
     email: '',
     phone: '',
-    quantity: '1',
-    fulfilment_method: 'Collection',
+    quantity: String(matchingDraft?.quantity || 1),
+    fulfilment_method: matchingDraft?.fulfilment_method || 'Collection',
     collection_date: '',
     delivery_address: '',
     postal_code: ''
@@ -58,7 +63,7 @@ export default function Checkout({ params }) {
 
   // LEARNING NOTE: SHARED STATE AND DERIVED VALUES
   // Authenticated checkout uses the customer's account identity.
-  // Guest checkout continues to use controlled form inputs.
+  // Customer order preferences use controlled form inputs.
 
   const customerId = customer?.customer_id
 
@@ -118,6 +123,13 @@ export default function Checkout({ params }) {
     event.preventDefault()
     if (submitting.current) return
 
+    // Client-side validation improves the customer experience.
+    // Server-side validation remains authoritative.
+    if (form.collection_date < earliestOrderDate()) {
+      setError('Please select a date at least two days in advance.')
+      return
+    }
+
     submitting.current = true
     setBusy(true)
     setError('')
@@ -131,6 +143,7 @@ export default function Checkout({ params }) {
       })
 
       setConfirmation(response.data)
+      setOrderDraft(null)
 
       setProducts(previous => previous.map(item =>
         Number(item.product_id) === Number(id)
@@ -163,9 +176,9 @@ export default function Checkout({ params }) {
   return (
     <section className="order-checkout">
       <div className="checkout-heading">
-        <p className="boutique-label">CHOCOFIXCO ORDERS</p>
-        <h1>Make it a sweet moment.</h1>
-        <p>Complete your details to arrange collection or home delivery.</p>
+        <p className="boutique-label">MADE ESPECIALLY FOR YOU</p>
+        <h1>Your made-to-order chocolates.</h1>
+        <p>Every order is freshly prepared. Kindly allow at least two days before collection or delivery.</p>
       </div>
 
       <div className="checkout-layout">
@@ -176,7 +189,7 @@ export default function Checkout({ params }) {
           <h2>{product.name}</h2>
           <p>{product.description}</p>
           <strong>{money(product.price)}</strong>
-          <p>Available stock: {product.stock_quantity}</p>
+          <p className="made-to-order-note">Freshly crafted upon order</p>
         </div>
 
         <form className="checkout-form" onSubmit={submit}>
@@ -191,7 +204,7 @@ export default function Checkout({ params }) {
             <p>
               Already registered?{' '}
               <Link href="/login">Sign in</Link>
-              {' '}or continue as a guest.
+              {' '}or create a customer account to order.
             </p>
           )}
 
@@ -239,8 +252,13 @@ export default function Checkout({ params }) {
           </label>
 
           <input id="collection_date" name="collection_date"
-            type="date" min={singaporeToday()}
+            type="date" min={earliestOrderDate()}
             value={form.collection_date} onChange={change} required />
+
+          <p className="made-to-order-note">
+            A minimum of two calendar days is required
+            to prepare your chocolates.
+          </p>
 
           {delivery && (
             <>
@@ -286,11 +304,11 @@ export default function Checkout({ params }) {
               disabled={busy || user === undefined}>
               {busy ? 'Placing order...' : 'Place Order'}
             </button>
-          ) : <p>This chocolate is currently sold out.</p>}
+          ) : <p>This creation is currently unavailable for ordering.</p>}
 
           <p className="checkout-note">
-            Payment status will be recorded as Unpaid.
-            No online payment is collected.
+            Your order will be recorded as pending and unpaid.
+            No online payment is collected at this stage.
           </p>
         </form>
       </div>

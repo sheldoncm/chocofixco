@@ -110,6 +110,8 @@ app.use('/manage/orders', requireAdmin, require('./routes/orderManagementRouter'
 // Modern Frameworks: JSON REST API for the React frontend.
 app.use('/api/products', require('./routes/reactProductRouter'));
 
+app.use('/api/ai', require('./routes/reactAiRouter'));
+
 app.use('/api/manage/products', requireAdmin, require('./routes/reactManagementRouter'));
 
 app.use('/api/order', require('./routes/reactOrderRouter'));

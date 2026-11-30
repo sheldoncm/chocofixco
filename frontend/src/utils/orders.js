@@ -22,3 +22,13 @@ export function singaporeToday() {
     day: '2-digit'
   }).format(new Date())
 }
+
+
+// LEARNING NOTE: DATE VALIDATION
+// Calculate calendar days in Singapore, independent of the
+// browser's local timezone. The API validates this separately.
+export function earliestOrderDate() {
+  const date = new Date(singaporeToday() + 'T00:00:00Z')
+  date.setUTCDate(date.getUTCDate() + 2)
+  return date.toISOString().slice(0, 10)
+}

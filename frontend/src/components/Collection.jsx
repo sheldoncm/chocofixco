@@ -51,14 +51,15 @@ export default function Collection() {
       <div className="boutique-section-top">
         <div>
           <p className="boutique-label">
-            DISCOVER YOUR FAVOURITES
+            CRAFTED FOR EVERY OCCASION
           </p>
           <h2>Our chocolate <em>collection.</em></h2>
         </div>
 
         <p>
-          From little treats to thoughtful gifts,
-          find something sweet for every occasion.
+          Thoughtfully crafted chocolates for gifting,
+          celebrations and everyday indulgence.
+          Every creation is made to order.
         </p>
       </div>
 

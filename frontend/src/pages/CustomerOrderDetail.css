@@ -1,0 +1,156 @@
+
+.customer-order-detail {
+    color: #38271e;
+}
+
+.customer-order-detail .table {
+    --bs-table-color: #38271e;
+    --bs-table-bg: transparent;
+    --bs-table-border-color: #e5dbcf;
+}
+
+.customer-order-detail .table thead th {
+    background: #f5efe6;
+    font-size: .85rem;
+    font-weight: 600;
+    padding: 16px 12px;
+}
+
+.customer-order-detail .table td {
+    padding: 18px 12px;
+    vertical-align: middle;
+}
+
+.customer-order-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 32px 0 16px;
+}
+
+.customer-order-detail .btn,
+.customer-order-detail .boutique-button {
+    border-radius: 6px;
+    padding: 13px 24px;
+    font-size: .9rem;
+    font-weight: 600;
+    min-height: 46px;
+    transition: background .2s, color .2s;
+}
+
+.customer-order-detail .btn-dark,
+.customer-order-detail .btn-outline-dark {
+    background: #42291e;
+    color: #fff;
+    border: 1px solid #42291e;
+}
+
+.customer-order-detail .btn-dark:hover,
+.customer-order-detail .btn-outline-dark:hover {
+    background: #624332;
+    border-color: #624332;
+    color: #fff;
+}
+
+.customer-order-detail .btn-outline-danger,
+.customer-order-detail .btn-outline-secondary {
+    background: transparent;
+    color: #624332;
+    border: 1px solid #bba99a;
+}
+
+.customer-order-detail .btn-outline-danger:hover,
+.customer-order-detail .btn-outline-secondary:hover {
+    background: #eee5d8;
+    color: #38271e;
+    border-color: #967d68;
+}
+
+.customer-order-detail .btn-danger {
+    background: #873e36;
+    border-color: #873e36;
+    color: #fff;
+}
+
+.customer-order-detail > .boutique-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: #624332;
+    border: 0;
+    margin-top: 8px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.customer-edit-form,
+.customer-cancel-panel {
+    background: #faf7f2;
+    border: 1px solid #e5dbcf;
+    border-radius: 10px;
+    padding: 28px;
+    margin: 28px 0;
+    text-align: left;
+}
+
+.customer-edit-form h2,
+.customer-cancel-panel h2 {
+    font-family: Georgia, serif;
+    color: #42291e;
+    margin-bottom: 22px;
+}
+
+.customer-edit-form label {
+    display: block;
+    font-size: .85rem;
+    font-weight: 600;
+    margin: 16px 0 8px;
+}
+
+.customer-edit-form input,
+.customer-edit-form select {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    background-color: #fff;
+    border: 1px solid #d6c9bb;
+    border-radius: 6px;
+    color: #38271e;
+}
+
+.customer-edit-form input:focus,
+.customer-edit-form select:focus {
+    outline: 2px solid #bba99a;
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+.customer-edit-form .checkout-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #ded2c4;
+    margin: 24px 0;
+    padding: 20px 0 0;
+    font-size: 1.1rem;
+}
+
+.customer-edit-form .d-flex,
+.customer-cancel-panel .d-flex {
+    flex-wrap: wrap;
+}
+
+@media (max-width: 600px) {
+    .customer-edit-form,
+    .customer-cancel-panel {
+        padding: 18px;
+    }
+
+    .customer-order-actions .btn,
+    .customer-edit-form .btn,
+    .customer-cancel-panel .btn {
+        width: 100%;
+    }
+}

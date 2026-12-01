@@ -1,7 +1,7 @@
-// POST creates accounts and authentication sessions.
-// GET retrieves the authenticated user's information.
-// PUT updates existing account information.
-// Parameterised SQL protects against SQL injection.
+
+
+
+
 
 const express = require('express');
 const bcrypt = require('bcryptjs');
@@ -49,7 +49,7 @@ function publicUser(user) {
     };
 }
 
-// CREATE: customer registration.
+
 // A transaction ensures both records are created together.
 
 router.post('/register', async (req, res, next) => {
@@ -400,7 +400,7 @@ router.post('/google', async (req, res, next) => {
     }
 });
 
-// LOGIN: verify the password hash and create a session.
+
 
 router.post('/login', async (req, res, next) => {
     try {
@@ -478,7 +478,7 @@ router.post('/logout', async (req, res, next) => {
     }
 });
 
-// READ: retrieve the current authenticated user.
+
 
 router.get('/me', requireAuth, async (req, res, next) => {
     try {
@@ -501,7 +501,7 @@ router.get('/me', requireAuth, async (req, res, next) => {
     }
 });
 
-// UPDATE: edit the authenticated user's profile.
+
 
 router.put('/profile', requireAuth, async (req, res, next) => {
     const name = String(req.body.full_name || '').trim();
@@ -557,7 +557,7 @@ router.put('/profile', requireAuth, async (req, res, next) => {
     }
 });
 
-// UPDATE: change the authenticated user's password.
+
 // Verify the existing password before accepting a new one.
 // Incrementing token_version invalidates previous sessions.
 

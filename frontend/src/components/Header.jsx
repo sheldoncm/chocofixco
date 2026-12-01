@@ -6,8 +6,8 @@ import axios from 'axios'
 import { userAtom, flashAtom } from '../state/auth'
 import { confirmationAtom } from '../state/orders'
 
-// Unlike direct DOM manipulation, changing state causes
-// React to re-render the relevant interface automatically.
+
+
 
 export default function Header() {
   const [menuOpen, setMenuOpen] = useState(false)

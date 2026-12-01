@@ -1,7 +1,7 @@
 import { Link } from 'wouter'
 
-// Props pass information from a parent component to a child.
-// Props are read-only and should not be directly modified.
+
+
 
 export default function ProductCard({ product }) {
   const available = Number(product.stock_quantity) > 0

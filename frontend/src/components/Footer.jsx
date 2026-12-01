@@ -1,6 +1,6 @@
 import './Footer.css'
 
-// Curly braces evaluate JavaScript inside JSX.
+
 
 export default function Footer() {
   return (

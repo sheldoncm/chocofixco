@@ -5,7 +5,7 @@ import { useAtom, useSetAtom } from 'jotai'
 import axios from 'axios'
 import { adminAtom, flashAtom } from '../state/auth'
 
-// the responsive navigation menu and conditional rendering.
+
 
 export default function AdminHeader() {
   const [menuOpen, setMenuOpen] = useState(false)

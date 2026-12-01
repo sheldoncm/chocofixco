@@ -1,6 +1,6 @@
 import { Link } from 'wouter'
 
-// Management links are rendered from an array of objects.
+
 
 function ManagementCard(props) {
   return (

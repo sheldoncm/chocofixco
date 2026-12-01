@@ -1,6 +1,6 @@
--- ============================================================
--- CHOCOFIXCO - MODULE 8 HOME DELIVERY MIGRATION
---
+
+
+
 
 ALTER TABLE Orders
     ADD COLUMN IF NOT EXISTS fulfilment_method

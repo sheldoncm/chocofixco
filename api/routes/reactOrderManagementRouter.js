@@ -23,12 +23,12 @@ function validId(value) {
         Number(value) <= 4294967295;
 }
 
-// READ + SEARCH + FILTER + AGGREGATION
-//
+
+
 // LEFT JOIN includes orders even when optional related
 // information is absent.
-//
-// COUNT and SUM demonstrate aggregate SQL queries.
+
+
 
 router.get('/', async (req, res, next) => {
     try {
@@ -102,7 +102,7 @@ router.get('/', async (req, res, next) => {
 
         const [orders] = await db.execute(sql, params);
 
-        // A separate aggregate query gives us dashboard totals.
+
         const [summaryRows] = await db.execute(`
             SELECT
                 COUNT(*) AS total_orders,
@@ -131,10 +131,10 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// READ ONE ORDER
-//
-// The first query retrieves the customer and order.
-// The second retrieves its related order items.
+
+
+
+
 
 router.get('/:id', async (req, res, next) => {
     try {
@@ -189,11 +189,11 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-// UPDATE ORDER STATUS
-// BEGIN TRANSACTION starts a protected group of SQL changes.
-// SELECT ... FOR UPDATE locks the order during modification.
-// COMMIT makes the changes permanent.
-// ROLLBACK reverses them if an error occurs.
+
+
+
+
+
 // If an order becomes Cancelled, stock is restored.
 // The old status is checked under a lock, preventing the
 // same cancellation from restoring stock more than once.
@@ -272,7 +272,7 @@ router.put('/:id', async (req, res, next) => {
                 ORDER BY product_id
             `, [orderId]);
 
-            // Restore each product's quantity.
+
             for (const item of items) {
                 await connection.execute(`
                     UPDATE Products

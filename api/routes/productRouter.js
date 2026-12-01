@@ -98,10 +98,10 @@ async function prepareProduct(req) {
     };
 }
 
-// READ + SEARCH
+
 //
-// The query supports two WHERE criteria:
-// product name and active/inactive status.
+
+
 
 
 router.get('/', async (req, res, next) => {
@@ -225,7 +225,7 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// CREATE
+
 
 router.get('/create', (req, res) => {
     res.render('products/form', {
@@ -272,7 +272,7 @@ router.post('/create', uploadProductImage, async (req, res, next) => {
     }
 });
 
-// UPDATE
+
 
 router.get('/:id/edit', async (req, res, next) => {
     try {
@@ -358,7 +358,7 @@ router.post('/:id/edit', uploadProductImage, async (req, res, next) => {
     }
 });
 
-// DELETE WITH CONFIRMATION
+
 //
 // Foreign keys prevent deleting a product referenced by an
 // existing order. This protects historical order records.

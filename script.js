@@ -27,10 +27,10 @@
 
 
 
-// ===== REFRESH: RETURN TO HOMEPAGE / SCROLL RESTORATION =====
-// Browsers may remember the last scroll position after reload.
-// history.scrollRestoration = "manual" prevents that behaviour.
-// pageshow handles a normal reload and browser back/forward cache.
+
+
+
+
 // We reset only on a page RELOAD, not after placing/editing orders,
 // so the customer's automatic scroll to their order still works.
 
@@ -686,19 +686,6 @@ async function saveOrders() {
 
 
 
-// ===== DOM MANIPULATION / CRUD READ =====
-//
-// displayOrders() changes the webpage using the DOM.
-//
-// Examples below include:
-//
-// innerHTML
-// textContent
-// classList.add()
-// createElement()
-// appendChild()
-//
-// These satisfy DOM interaction requirements.
 
 
 
@@ -730,8 +717,21 @@ async function saveOrders() {
 
 
 
-// ===== PRODUCT IMAGE LOOKUP / OBJECT =====
-// Each product name is matched to an existing local image.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 // The fallback covers older orders named simply "Chocolate".
 const orderProductImages = {
     "Chocolate Box": "images/chocofixco-products/12_chocolate-box-assorted.jpg",
@@ -748,7 +748,7 @@ function getOrderProductImage(product) {
 
 function createOrderCardContent(order) {
 
-    // || is a LOGICAL OPERATOR.
+
     // It provides a fallback for older saved orders.
 
     return `
@@ -874,7 +874,7 @@ function displayOrders() {
         );
         orderCard.prepend(orderImage);
 
-        // ===== ORDER COMPLETION STATUS =====
+
         // A completed order remains in history and cannot be edited.
         const isCompleted = order.orderStatus === "Completed";
 
@@ -1191,7 +1191,7 @@ orderForm.addEventListener("submit", async function(event) {
 
 
     // When editing, keep the existing status values.
-    // || is a LOGICAL OPERATOR and provides a fallback.
+
 
     if (editingIndex !== -1) {
 
@@ -1353,13 +1353,13 @@ orderForm.addEventListener("submit", async function(event) {
 
 
 
-// ===== CUSTOM COLLECTION MODAL / EVENTS / PROMISE =====
-// Q: Why not use confirm()?
-// A: The HTML <dialog> allows a branded, accessible popup.
-// Q: What does showModal() do?
-// A: It opens the dialog above the page.
-// Q: Why a Promise?
-// A: It lets the click handler await the customer's choice.
+
+
+
+
+
+
+
 // The dialog close event resolves true for confirm,
 // and false for Not Yet or the Escape key.
 
@@ -1375,8 +1375,8 @@ function askCollectionConfirmation() {
     });
 }
 
-// ===== CANCEL ORDER MODAL / ASYNC EVENT / PROMISE =====
-// showModal() opens a branded dialog.
+
+
 // The close event returns true only for Yes, Cancel Order.
 // Escape and Keep My Order both return false.
 const cancelDialog = document.getElementById("cancel-dialog");

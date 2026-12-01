@@ -1,12 +1,12 @@
-<!-- ==============================================
-     CHOCOFIXCO MODULE 8 CUSTOMER STOREFRONT
 
-     Express + MariaDB + EJS
 
-     This page displays products from the database.
-     It does not create orders until the checkout
-     routes have been implemented and tested.
-     ============================================== -->
+
+
+
+
+
+
+
 
 <div class="boutique-storefront">
 
@@ -123,11 +123,11 @@
                                     </span>
                                 <% } %>
 
-                                <!--
-                                  Ordering is intentionally disabled
-                                  until Express order creation is ready.
-                                  This prevents a misleading checkout.
-                                -->
+
+
+
+
+
                                 <% if (Number(product.stock_quantity) > 0) { %>
                                     <a class="boutique-order-button"
                                        href="/order/<%= product.product_id %>">

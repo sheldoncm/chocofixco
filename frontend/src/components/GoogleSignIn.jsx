@@ -6,9 +6,9 @@ import { resumeOrderPath } from '../state/orderDraft'
 import { loadGoogle } from '../utils/googleAuth'
 import { userAtom, flashAtom } from '../state/auth'
 
-// useEffect connects React to an external Google service.
-// useRef identifies the DOM element used by Google's button.
-// Jotai shares authentication state across the application.
+
+
+
 
 export default function GoogleSignIn(props) {
   const buttonRef = useRef(null)

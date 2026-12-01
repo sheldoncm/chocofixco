@@ -2,8 +2,8 @@ import { useAtomValue } from 'jotai'
 import { Redirect, useLocation } from 'wouter'
 import { userAtom, adminAtom } from '../state/auth'
 
-// This reusable component controls which pages
-// authenticated customers and administrators can see.
+
+
 // Backend middleware independently enforces security.
 
 export default function ProtectedRoute(props) {

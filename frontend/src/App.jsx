@@ -29,7 +29,7 @@ import FlashMessage from './components/FlashMessage'
 import ProtectedRoute from './components/ProtectedRoute'
 
 
-// All customer and management pages now use React.
+
 
 export default function App() {
   const [location] = useLocation()

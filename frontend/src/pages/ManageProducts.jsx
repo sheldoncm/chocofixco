@@ -53,7 +53,7 @@ export default function ManageProducts() {
     try {
       const editing = editor.mode === 'edit'
 
-      // CREATE uses POST; UPDATE uses PUT.
+
       if (editing) {
         await axios.put(
           endpoint + '/' + editor.product.product_id, data
@@ -72,7 +72,7 @@ export default function ManageProducts() {
           item => item.product_id === editor.product.product_id
         )
 
-        // UPDATE: map returns a new array.
+
         if (updated) {
           setProducts(previous => previous.map(item =>
             item.product_id === updated.product_id ? updated : item
@@ -81,7 +81,7 @@ export default function ManageProducts() {
           setProducts(records)
         }
       } else {
-        // CREATE: spread syntax creates a new array.
+
         setProducts(previous => [
           ...previous,
           ...records.filter(record =>
@@ -111,7 +111,7 @@ export default function ManageProducts() {
     try {
       await axios.delete(endpoint + '/' + product.product_id)
 
-      // DELETE: filter removes an item without mutating state.
+
       setProducts(previous => previous.filter(
         item => item.product_id !== product.product_id
       ))
@@ -124,7 +124,7 @@ export default function ManageProducts() {
     }
   }
 
-  // Derived data: filtering does not modify the original array.
+
   const filtered = products.filter(product => {
     const active = Boolean(Number(product.is_active))
     const quantity = Number(product.stock_quantity)

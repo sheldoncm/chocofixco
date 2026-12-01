@@ -16,7 +16,7 @@ export default function ProductForm({ product, onSave, onCancel, busy }) {
   function handleChange(event) {
     const { name, value, checked, type } = event.target
 
-    // Create a new state object instead of mutating existing state.
+
     setForm(previous => ({
       ...previous,
       [name]: type === 'checkbox' ? checked : value
@@ -26,7 +26,7 @@ export default function ProductForm({ product, onSave, onCancel, busy }) {
   function handleSubmit(event) {
     event.preventDefault()
 
-    // FormData supports text fields and multipart image uploads.
+
     const data = new FormData()
 
     Object.entries(form).forEach(([key, value]) => {

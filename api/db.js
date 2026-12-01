@@ -1,12 +1,12 @@
-// CHOCOFIXCO - DATABASE CONNECTION
-// Module 8: Express + MariaDB + EJS
-//
+
+
+
 
 require('dotenv').config();
 
 const mysql = require('mysql2/promise');
 
-// Create a reusable connection pool for MariaDB.
+
 const db = mysql.createPool({
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 3306),
@@ -17,5 +17,5 @@ const db = mysql.createPool({
     connectionLimit: 10
 });
 
-// Export the pool so Express routers can execute SQL queries.
+
 module.exports = db;

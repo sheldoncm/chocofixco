@@ -5,9 +5,9 @@ import axios from 'axios'
 import FormInput from '../components/FormInput'
 import { userAtom, flashAtom } from '../state/auth'
 
-// FormInput is reused for all three password fields.
-// Controlled inputs and validation protect form integrity.
-// PUT updates the authenticated user's password.
+
+
+
 
 export default function ChangePassword() {
   const [form, setForm] = useState({

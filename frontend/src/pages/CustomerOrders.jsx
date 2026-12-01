@@ -3,9 +3,9 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError } from '../utils/orders'
 
-// Retrieve the authenticated customer's orders on mount.
-// Store the returned array in React state.
-// map() renders each order using its unique database ID.
+
+
+
 
 export default function CustomerOrders() {
   const [orders, setOrders] = useState([])

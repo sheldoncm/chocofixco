@@ -13,7 +13,7 @@ const emptyAddress = {
   is_default: false
 }
 
-// useEffect, reusable components and REST endpoints.
+
 
 export default function SavedAddresses() {
   const user = useAtomValue(userAtom)

@@ -64,8 +64,8 @@ export default function Collection() {
           </p>
         )}
 
-        {/* map() converts each database record into a component.
-            A stable key helps React identify individual items. */}
+
+
         {products.filter(p => Number(p.is_active) === 1).map(product => (
           <ProductCard
             key={product.product_id}

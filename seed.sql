@@ -1,6 +1,6 @@
--- ============================================================
--- CHOCOFIXCO - MODULE 8 SAMPLE PRODUCT DATA
---
+
+
+
 -- Prices and stock quantities are demonstration values.
 
 USE chocofixco;

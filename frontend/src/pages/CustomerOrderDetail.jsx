@@ -4,7 +4,7 @@ import { Link } from 'wouter'
 import axios from 'axios'
 import { money, fulfilment, apiError, earliestOrderDate } from '../utils/orders'
 
-// Wouter passes the order ID through route parameters.
+
 // The backend independently verifies order ownership.
 
 export default function CustomerOrderDetail(props) {

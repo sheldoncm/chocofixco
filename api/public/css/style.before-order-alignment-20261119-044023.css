@@ -7,23 +7,23 @@
 
 
 
-/* =========================================================
-   ===== CSS BOX MODEL =====
 
-   MARGIN
-   ┌─────────────────────────────┐
-   │ BORDER                      │
-   │  ┌───────────────────────┐  │
-   │  │ PADDING               │  │
-   │  │  CONTENT              │  │
-   │  └───────────────────────┘  │
-   └─────────────────────────────┘
 
-   margin  = outside space
-   border  = edge
-   padding = inside space
-   content = text/image/etc.
-   ========================================================= */
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 * {
     box-sizing: border-box;
@@ -86,14 +86,14 @@ h3 {
 }
 
 .nav-container {
-    /* Full-width navigation.
-       The header stretches across the screen while padding
-       keeps the content away from the browser edges. */
+
+
+
     width: 100%;
     min-height: 82px;
     padding: 8px 40px;
 
-    /* ===== FLEXBOX ===== */
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -111,7 +111,7 @@ h3 {
 }
 
 .nav-links {
-    /* ===== FLEXBOX ===== */
+
     display: flex;
     align-items: center;
     gap: 26px;
@@ -172,7 +172,7 @@ h3 {
     margin: 0 auto;
     padding: 70px 24px;
 
-    /* ===== FLEXBOX ===== */
+
     display: flex;
     align-items: center;
     gap: 60px;
@@ -329,13 +329,13 @@ h3 {
 }
 
 
-/* =========================================================
-   ===== FLEXBOX PRODUCT CARDS =====
 
-   display:flex turns the parent into a Flexbox container.
-   flex-wrap allows cards to move to a new row.
-   gap creates spacing between cards.
-   ========================================================= */
+
+
+
+
+
+
 
 .product-grid,
 #order-list {
@@ -383,8 +383,8 @@ h3 {
     font-weight: bold;
 }
 
-/* Extra real-product imagery makes the customer page feel
-   like a chocolate shop rather than an internal dashboard. */
+
+
 .product-gallery {
     margin-top: 28px;
     display: grid;
@@ -420,7 +420,7 @@ h3 {
     background-color: white;
     border-radius: 14px;
 
-    /* ===== FLEXBOX ===== */
+
     display: flex;
     flex-direction: column;
 }
@@ -549,12 +549,12 @@ footer {
     color: white;
 }
 
-/* The footer background and content use the full screen width.
-   Flexbox places the two footer areas side-by-side on desktop. */
+
+
 .footer-container {
     width: 100%;
 
-    /* ===== FLEXBOX ===== */
+
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -579,21 +579,21 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== LO9: RESPONSIVE DESIGN =====
 
-   A media query changes the layout on smaller screens.
-   This improves usability on mobile devices.
-   ========================================================= */
+
+
+
+
+
 
 @media (max-width: 700px) {
 
-    /* ===== RESPONSIVE HEADER =====
-       On mobile:
-       1. Logo stays on the left.
-       2. Hamburger stays on the right.
-       3. Navigation is hidden until JavaScript adds .open.
-    */
+
+
+
+
+
+
     .nav-container {
         padding: 10px 18px;
         flex-wrap: wrap;
@@ -618,8 +618,8 @@ footer p {
         padding: 12px 0 6px;
     }
 
-    /* JavaScript uses classList.toggle("open").
-       When .open exists, the mobile menu becomes visible. */
+
+
     .nav-links.open {
         display: flex;
     }
@@ -696,11 +696,11 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== BACK TO TOP =====
-   A simple anchor link returns the customer to the very top
-   of the page. This is useful on longer pages.
-   ========================================================= */
+
+
+
+
+
 
 .back-to-top {
     position: fixed;
@@ -737,12 +737,12 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== LIVE REST API DEMO / ASSESSMENT NOTES =====
-   GET = retrieve JSONBin orders.
-   PUT = save the entire orders array to JSONBin.
-   This panel is educational, not a customer checkout step.
-   ========================================================= */
+
+
+
+
+
+
 .api-demo {
     margin-bottom: 28px;
     padding: 24px;
@@ -854,13 +854,13 @@ footer p {
 }
 
 
-/* =========================================================
-   ===== CUSTOM MODAL / UI UX / BOX MODEL =====
-   dialog.showModal() is controlled by JavaScript.
-   Padding = space inside the modal.
-   gap = space between the action buttons.
-   ::backdrop styles the dimmed page behind the modal.
-   ========================================================= */
+
+
+
+
+
+
+
 .collection-dialog {
     width: min(92vw, 500px);
     max-height: 90vh;
@@ -1221,7 +1221,7 @@ footer p {
 }
 
 
-/* MODULE 8 STOREFRONT REDESIGN - STEP 31 */
+
 
 /* Shared brand navigation */
 .site-header {
@@ -1592,7 +1592,7 @@ footer p {
 }
 
 
-/* MODULE 8 BOUTIQUE UI - STEP 36 */
+
 
 /*
  * DESIGN SYSTEM
@@ -2110,7 +2110,7 @@ footer p {
 }
 
 
-/* MODULE 8 ORDERING - STEP 39 */
+
 
 .boutique-order-button {
     color: #6b2f12;
@@ -2228,7 +2228,7 @@ footer p {
 }
 
 
-/* MODULE 8 ORDER CTA - STEP 40 */
+
 
 .boutique-product-meta {
     display: flex;
@@ -2340,7 +2340,7 @@ footer p {
 }
 
 
-/* MODULE 8 RESPONSIVE REFINEMENT - STEP 42 */
+
 
 /* Keep the major storefront sections aligned. */
 .boutique-storefront {
@@ -2712,7 +2712,7 @@ footer p {
 }
 
 
-/* MODULE 8 ORDER MANAGEMENT - STEP 45 */
+
 
 .order-management-page {
     max-width: 1200px;
@@ -2851,7 +2851,7 @@ footer p {
 }
 
 
-/* MODULE 8 PRODUCT IMAGE UPLOAD - STEP 47 */
+
 
 .product-editor-page {
     max-width: 950px;
@@ -2982,7 +2982,7 @@ footer p {
 }
 
 
-/* CHOCOFIXCO DELETE CONFIRMATION UI - STEP 51 */
+
 
 
 
@@ -3076,7 +3076,7 @@ footer p {
 }
 
 
-/* CHOCOFIXCO PRODUCT MANAGEMENT - STEP 51B */
+
 
 .cf-products-admin {
     max-width: 1240px;
@@ -3432,7 +3432,7 @@ footer p {
 }
 
 
-/* CHOCOFIXCO DELETE MODAL - STEP 52D */
+
 
 .cf-delete-action {
     font-family: inherit;
@@ -3521,7 +3521,7 @@ footer p {
 }
 
 
-/* CHOCOFIXCO ORDER DETAIL - STEP 55 */
+
 
 .cf-order-detail {
     max-width: 1180px;
@@ -3793,7 +3793,7 @@ footer p {
     color: #fff;
 }
 
-/* STEP 56: ORDER MANAGEMENT TABLE ALIGNMENT */
+
 
 .order-management-page .management-table {
     width: 100%;
@@ -3835,7 +3835,7 @@ footer p {
 }
 
 
-/* STEP 57: ORDER MANAGEMENT TABLE — CONSISTENT ALIGNMENT */
+
 
 
 

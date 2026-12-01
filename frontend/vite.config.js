@@ -1,14 +1,14 @@
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-// FF04: FRONTEND AND BACKEND INTEGRATION
-//
+
+
 // Vite runs the React frontend on port 5173.
 // Express runs the backend on port 3001.
-//
+
 // The development proxy forwards API, image and CSS requests
 // to Express, avoiding cross-origin issues during development.
-//
+
 // Existing images and stylesheets remain in the backend.
 
 export default defineConfig({

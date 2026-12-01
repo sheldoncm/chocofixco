@@ -1,9 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'wouter'
 
-// useRef identifies the dropdown DOM element.
-// useEffect registers and cleans up browser event listeners.
-// Props allow this component to serve both account types.
+
+
+
 
 export default function AccountMenu({
   user, admin = false, onLogout, onSelect

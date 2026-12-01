@@ -1,4 +1,4 @@
-// Existing Module 8 validation and SQL rules retained.
+
 
 
 const express = require('express');
@@ -100,10 +100,10 @@ async function prepareProduct(req) {
     };
 }
 
-// READ + SEARCH
+
 //
-// The query supports two WHERE criteria:
-// product name and active/inactive status.
+
+
 
 
 router.get('/', async (req, res, next) => {
@@ -222,7 +222,7 @@ router.get('/', async (req, res, next) => {
     }
 });
 
-// CREATE
+
 
 
 
@@ -263,7 +263,7 @@ router.post('/', uploadProductImage, async (req, res, next) => {
     }
 });
 
-// UPDATE
+
 
 
 
@@ -326,7 +326,7 @@ router.put('/:id', uploadProductImage, async (req, res, next) => {
     }
 });
 
-// DELETE WITH CONFIRMATION
+
 //
 // Foreign keys prevent deleting a product referenced by an
 // existing order. This protects historical order records.

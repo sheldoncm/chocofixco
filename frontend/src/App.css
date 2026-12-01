@@ -1,7 +1,7 @@
-/* CHOCOFIXCO — REACT EDITION
-   Original brand colours retained.
-   Flexbox and Grid provide responsive layouts.
-*/
+
+
+
+
 
 .site-header {
   position: sticky;
@@ -102,7 +102,7 @@
   padding: 32px 20px;
 }
 
-/* Responsive design for smaller screens. */
+
 @media (max-width: 768px) {
   .nav-container {
     padding: 12px 20px;

@@ -27,7 +27,7 @@ function validId(value) {
     return Number.isSafeInteger(id) && id > 0 && id <= 4294967295;
 }
 
-// READ: retrieve one active product for the order form.
+
 router.get('/:id', async (req, res, next) => {
     try {
         if (!validId(req.params.id)) {
@@ -56,7 +56,7 @@ router.get('/:id', async (req, res, next) => {
     }
 });
 
-// CREATE: insert customer, order and order item.
+
 router.post('/:id', async (req, res, next) => {
     const name = String(req.body.full_name || '').trim();
     const email = String(req.body.email || '').trim();
@@ -86,7 +86,7 @@ router.post('/:id', async (req, res, next) => {
         /^[0-9]{6}$/.test(postalCode)
     );
 
-    // Validate all user input before starting the transaction.
+
     if (!validId(req.params.id) ||
         !name || name.length > 150 ||
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
@@ -107,7 +107,7 @@ router.post('/:id', async (req, res, next) => {
     try {
         connection = await db.getConnection();
 
-        // A transaction protects related database writes.
+
         await connection.beginTransaction();
 
         const [products] = await connection.execute(
@@ -136,7 +136,7 @@ router.post('/:id', async (req, res, next) => {
         // avoid floating-point errors in monetary calculations.
         const priceCents = Math.round(Number(product.price) * 100);
         // Delivery is a fixed S$10 per order.
-        // Calculate using cents to avoid floating-point errors.
+
         const deliveryFeeCents = isDelivery ? 1000 : 0;
         const totalCents =
             priceCents * quantity + deliveryFeeCents;
@@ -151,14 +151,14 @@ router.post('/:id', async (req, res, next) => {
         const totalAmount = (totalCents / 100).toFixed(2);
         const deliveryFee = (deliveryFeeCents / 100).toFixed(2);
 
-        // DML INSERT 1: Customer.
+
         const [customerResult] = await connection.execute(
             `INSERT INTO Customers (full_name, email, phone)
              VALUES (?, ?, ?)`,
             [name, email, phone || null]
         );
 
-        // DML INSERT 2: Order linked to Customer.
+
         const [orderResult] = await connection.execute(
             `INSERT INTO Orders
              (customer_id, collection_date, order_status,
@@ -177,7 +177,7 @@ router.post('/:id', async (req, res, next) => {
             ]
         );
 
-        // DML INSERT 3: Order item linked to Order and Product.
+
         await connection.execute(
             `INSERT INTO OrderItems
              (order_id, product_id, quantity, unit_price)
@@ -186,7 +186,7 @@ router.post('/:id', async (req, res, next) => {
              quantity, unitPrice]
         );
 
-        // DML UPDATE: deduct purchased stock.
+
         await connection.execute(
             `UPDATE Products
              SET stock_quantity = stock_quantity - ?
@@ -208,7 +208,7 @@ router.post('/:id', async (req, res, next) => {
     }
 });
 
-// READ: confirmation by order reference.
+
 //
 // Privacy note: a sequential ID is not a secure access token.
 // This page intentionally does not expose customer details.

@@ -4,7 +4,7 @@ import axios from 'axios'
 import BusinessFields from '../components/BusinessFields'
 import { adminAtom } from '../state/auth'
 
-// array state, filtering and conditional rendering.
+
 
 const emptyForm = {
   full_name: '',
